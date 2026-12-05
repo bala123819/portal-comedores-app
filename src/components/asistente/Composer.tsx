@@ -28,7 +28,7 @@ import { Appear } from './motion';
  * Barra para escribir: texto, dictado por voz, adjuntos (foto con la cámara, de la galería o PDF;
  * hasta 4) y Enviar. Enviar queda deshabilitado mientras hay un turno en curso (contrato §4: un
  * mensaje a la vez) y mientras se está dictando: lo dictado queda en la barra para revisarlo y
- * corregirlo antes de mandarlo (D-24).
+ * corregirlo antes de mandarlo.
  */
 function AttachOption({
   icon: Icon,
@@ -189,7 +189,7 @@ export function Composer({
               label={menuOpen ? 'Cerrar adjuntos' : 'Adjuntar foto o PDF'}
               color={full ? colors.input : colors.mutedForeground}
               // No se bloquea mientras el selector está abierto: si la persona lo cierra sin elegir, algunos
-              // navegadores no avisan la cancelación y el clip quedaba deshabilitado para siempre (P-38).
+              // navegadores no avisan la cancelación y el clip quedaba deshabilitado para siempre.
               onPress={full ? undefined : () => setMenuOpen((o) => !o)}
             />
           ) : null}

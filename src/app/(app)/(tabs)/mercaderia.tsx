@@ -114,7 +114,7 @@ function MercaderiaScreenContent() {
   );
 }
 
-/** Módulo `pedidos` (activo con la API real desde 2026-10-14, ver D-14). */
+/** Módulo `pedidos` (activo con la API real desde 2026-10-14). */
 export default function MercaderiaScreen() {
   if (!features.pedidos) return <Redirect href="/" />;
   return <MercaderiaScreenContent />;

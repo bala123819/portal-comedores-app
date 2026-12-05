@@ -5,7 +5,7 @@ import { Platform } from 'react-native';
 
 /**
  * Dictado para el chat del asistente: la persona habla y el texto aparece en la barra para que lo
- * revise antes de enviarlo. Nunca se envía solo (D-24). Usa el reconocedor del sistema (Google en
+ * revise antes de enviarlo. Nunca se envía solo. Usa el reconocedor del sistema (Google en
  * Android, Siri en iOS, Web Speech API en Chrome/Safari) mediante `expo-speech-recognition`.
  *
  * El módulo nativo no está en Expo Go: ahí (y en navegadores sin la API, como Firefox) `available`

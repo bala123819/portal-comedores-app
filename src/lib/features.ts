@@ -43,10 +43,10 @@ const mocksShowEverything = env.useMocks && process.env.EXPO_PUBLIC_MODULES_SCOP
 /**
  * Módulos que el Banco ya habilitó para el rol de organización, prendidos también con la API real.
  * - familiasAlta: alta, edición y baja de familias y miembros, desplegado el 2026-10-07.
- * - pedidos: catálogo, cupo, pedidos, cancelar y remito, verificado con GET contra la API el 2026-10-14 (D-14).
- * - contactos: CRUD de `/org/contacts`, verificado con GET contra la API el 2026-10-20 (D-16).
- * - recibido: lo recibido y panel nutricional, verificado con GET contra la API el 2026-10-20 (D-18).
- * - documentacion: requerimientos, documentos y ficha social en `/org/*`, verificado con GET el 2026-10-20 (D-21).
+ * - pedidos: catálogo, cupo, pedidos, cancelar y remito, verificado con GET contra la API el 2026-10-14.
+ * - contactos: CRUD de `/org/contacts`, verificado con GET contra la API el 2026-10-20.
+ * - recibido: lo recibido y panel nutricional, verificado con GET contra la API el 2026-10-20.
+ * - documentacion: requerimientos, documentos y ficha social en `/org/*`, verificado con GET el 2026-10-20.
  */
 const enabledInBackend = new Set<Module>(['familiasAlta', 'pedidos', 'contactos', 'recibido', 'documentacion']);
 

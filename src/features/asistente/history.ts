@@ -6,8 +6,8 @@ import type { ChatTurn } from '@/services/assistant';
  *
  * La API no lo da: cada sesión del chat (dura 1 h) tiene su propia identidad, y una sesión nueva ve
  * `GET /conversations → []` y recibe 404 al pedir los mensajes de una conversación anterior
- * (verificado el 2026-11-12, P-36). Por eso cada conversación se va copiando acá a medida que
- * avanza, y las anteriores se pueden releer (sólo lectura). Se borra al cerrar sesión (P-22).
+ * (verificado el 2026-11-12). Por eso cada conversación se va copiando acá a medida que
+ * avanza, y las anteriores se pueden releer (sólo lectura). Se borra al cerrar sesión.
  */
 const KEY = 'pc.assistant.history';
 const MAX_CONVERSATIONS = 30;

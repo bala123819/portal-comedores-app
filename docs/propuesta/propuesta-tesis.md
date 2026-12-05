@@ -1,6 +1,6 @@
 # Propuesta de proyecto de tesis (transcripción)
 
-> Transcripción de `propuesta_tesis.docx` (original en esta carpeta). Documento de la reunión del
+> Transcripción del documento de la reunión del
 > 8 de septiembre de 2026 con el Banco de Alimentos. Es el **alcance acordado** de la tesis.
 
 **Portal digital y agentes de IA para organizaciones del Banco de Alimentos**

@@ -7,7 +7,7 @@
  * middleware reenvía el pedido tal cual a la API real: mismo método, cabeceras, cuerpo (también el
  * multipart de los adjuntos) y respuesta.
  *
- * Sólo existe mientras corre `expo start`: un `expo export` estático no lo incluye (ver docs/tesis P-31).
+ * Sólo existe mientras corre `expo start`: un `expo export` estático no lo incluye.
  */
 const https = require('node:https');
 

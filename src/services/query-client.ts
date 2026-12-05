@@ -44,7 +44,7 @@ export const queryClient = new QueryClient({
 /**
  * Adaptador de storage para el persister (AsyncStorage en nativo, localStorage en web).
  * Sin sesión no se escribe: el persister guarda con demora y, al cerrar sesión, una escritura
- * pendiente volvía a dejar en el dispositivo los datos de la organización (P-22).
+ * pendiente volvía a dejar en el dispositivo los datos de la organización.
  */
 const persisterStorage = {
   getItem: (key: string) => storage.get(key),

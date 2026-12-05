@@ -7,7 +7,7 @@ import { colors } from '@/theme/tokens';
 /**
  * Atajo discreto "Hacerlo con el asistente" (contrato §5) para los formularios de carga.
  * Abre el chat con un texto precargado, SIN enviarlo. El formulario sigue siendo el camino
- * principal: las dos formas guardan en el mismo backend (D-23).
+ * principal: las dos formas guardan en el mismo backend.
  */
 export function AssistantShortcut({ prefill, hint }: { prefill: string; hint: string }) {
   return (

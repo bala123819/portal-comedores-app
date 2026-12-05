@@ -5,8 +5,6 @@ Implementación del chat con el asistente del comedor (GoDubi) según la **guía
 ([asistente-contrato.ts](asistente-contrato.ts), copia exacta del adjunto, SHA-256 `abcb4aac…f7738`).
 
 - **Fecha:** 2026-11-11 · **Autoría:** Martina Gonella (+ asistencia de IA: Claude Code)
-- **Decisión:** D-23 en el Anexo B ([08-anexos.md](../tesis/capitulos/08-anexos.md)) · **Problemas:** P-25, P-26 y P-27 en
-  [problemas-y-soluciones.md](../tesis/problemas-y-soluciones.md)
 
 ---
 
@@ -130,7 +128,7 @@ el chat con un texto precargado **sin enviarlo**.
 | 429 | "Mandaste muchos mensajes seguidos…" y "Reintentar". |
 | 5xx / sin red | "El asistente no está disponible ahora". **Al volver la conexión se reintenta solo** (`onlineManager`). |
 
-### 3.6 Dictado por voz (D-24)
+### 3.6 Dictado por voz
 - Botón de micrófono a la izquierda de Enviar (`useDictation` en `src/features/asistente/dictation.ts`). Se
   piden los permisos de micrófono y reconocimiento de voz al primer toque.
 - Mientras escucha: el botón pasa a un cuadrado rojo ("Terminar de dictar"), la barra se bordea de rojo y no
@@ -153,9 +151,9 @@ EXPO_PUBLIC_ASSISTANT_ORIGIN=https://app-organizaciones.mermab.com
 EXPO_PUBLIC_ASSISTANT_ORG_NAME=Comedor El Manantial
 ```
 
-- **Vacío o `http` (por defecto):** API real en el celular **y en web** (D-26). La API no responde al pedido previo
-  de CORS (P-25), así que en web la app le habla a `/api-asistente`, un proxy dentro del servidor de `expo start`
-  (`scripts/assistant-proxy.js`) que reenvía todo a la API real (P-31). `EXPO_PUBLIC_ASSISTANT_WEB_URL` permite
+- **Vacío o `http` (por defecto):** API real en el celular **y en web**. La API no responde al pedido previo
+  de CORS, así que en web la app le habla a `/api-asistente`, un proxy dentro del servidor de `expo start`
+  (`scripts/assistant-proxy.js`) que reenvía todo a la API real. `EXPO_PUBLIC_ASSISTANT_WEB_URL` permite
   apuntar a otro proxy (por ejemplo, el de un hosting de producción).
 - **`mock`:** todo funciona sin red, con el mismo cliente (sesión, renovación, errores) contra un `fetch` falso.
 

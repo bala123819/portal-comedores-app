@@ -82,9 +82,11 @@ src/
   data/recetas/   recetario (generado)
 docs/
   api/            OpenAPI, Postman, llms.txt
-  mapa-pantallas.md
-scripts/          smoke test, gen-api, convertir-recetas
+  asistente/      guía y contrato del chat con el asistente
+  agentes/        diseño del agente de nutrición
+  recetarios/     recetarios de origen (npm run recetas:convertir)
+  propuesta/      propuesta de tesis
+scripts/          smoke test, gen-api, convertir-recetas, proxy del asistente
+backend/          API Laravel (ver backend/README.md)
 ```
 
-## Pantallas de desarrollo
-En modo desarrollo, "Más" muestra **Diagnóstico de la API** (checklist de conexión) y **Componentes (UI)**.

@@ -4,7 +4,7 @@ import type { AgentRecipeCard, AgentReply, AgentsProvider } from './types';
 
 /**
  * Proveedor HTTP hacia el orquestador de agentes (n8n / GoDubi) en EXPO_PUBLIC_AGENTS_URL.
- * No manda el token de Mermab (fase 1, D-10): sólo contexto mínimo (ids).
+ * No manda el token de Mermab (fase 1): sólo contexto mínimo (ids).
  */
 export const AGENTS_CONTRACT_VERSION = '1';
 const TIMEOUT_MS = 30_000;

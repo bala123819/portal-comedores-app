@@ -5,7 +5,7 @@ import { cn } from '@/lib/cn';
 /**
  * Markdown liviano para las respuestas del asistente (contrato §4: `response` viene en markdown).
  * Cubre lo que usa un chat: títulos, párrafos, negrita, cursiva, código, enlaces, listas,
- * citas, separadores y tablas simples. Sin dependencias (D-23).
+ * citas, separadores y tablas simples. Sin dependencias.
  * Tolera markdown a medio escribir (la respuesta "crece" mientras el turno está en `running`).
  */
 

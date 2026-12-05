@@ -78,6 +78,6 @@ Gateway propio que recibe la consulta de la app (con los datos de demografía de
 
 ## Por qué así (para la tesis)
 - **No se entrena un modelo:** se combina un modelo general con instrucciones (persona), conocimiento propio (RAG) y el contexto de cada organización. Es más barato, se actualiza subiendo documentos y se puede auditar.
-- **Los datos de la organización van en la consulta** (sólo cantidades, nunca nombres ni DNI): el agente no necesita acceso a la API del Banco (decisión D-10).
+- **Los datos de la organización van en la consulta** (sólo cantidades, nunca nombres ni DNI): el agente no necesita acceso a la API del Banco.
 - **Las cuentas las hace la app:** el agente devuelve recetas para su base de porciones y la app escala.
 - **Seguridad alimentaria** en tres capas: reglas en el system prompt, pautas en el knowledge base y casos de prueba que verifican que nunca recomiende algo inseguro.

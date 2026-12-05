@@ -332,7 +332,7 @@ export function useAssistantChat() {
     void saveConversation(conversationId, turns).catch(() => {});
   }, [conversationId, turns]);
 
-  // Cada sesión (1 h) tiene su propia identidad: al renovarse, la conversación anterior da 404 (P-36).
+  // Cada sesión (1 h) tiene su propia identidad: al renovarse, la conversación anterior da 404.
   // Entonces se sigue en una conversación nueva; la anterior queda en el historial del dispositivo.
   const recovering = useRef<string | null>(null);
   const lostConversation =

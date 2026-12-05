@@ -181,7 +181,7 @@ export function createAssistantClient(cfg: AssistantClientConfig): AssistantClie
     listConversations: () =>
       authed((token) => call<Conversation[]>('GET', '/conversations', { token })),
 
-    // La API admite UNA conversación nueva por sesión: la segunda da 500 (verificado el 2026-11-12, P-35).
+    // La API admite UNA conversación nueva por sesión: la segunda da 500 (verificado el 2026-11-12).
     // Para "empezar una conversación nueva" se abre una sesión nueva y se crea ahí.
     createConversation: async () => {
       try {
@@ -214,7 +214,7 @@ export function createAssistantClient(cfg: AssistantClientConfig): AssistantClie
       authed(async (token) => {
         // Se arma de nuevo en cada intento: un FormData ya enviado no se puede reutilizar.
         const form = new FormData();
-        // Blob en web; File de expo-file-system en el celular (filePart.ts, P-37)
+        // Blob en web; File de expo-file-system en el celular (filePart.ts)
         form.append('file', await toFilePart(file), file.name);
         return call<Attachment>('POST', `/conversations/${encodeURIComponent(id)}/attachments`, {
           token,

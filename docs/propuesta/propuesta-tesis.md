@@ -13,7 +13,6 @@ La propuesta original se enfocaba en la logística de distribución entre las su
 - **Descarte de la logística comercial** (distribución con La Anónima), ya cubierta por una implementación corporativa.
 - **Nueva vertical:** organizaciones sociales (comedores): distribución de pedidos, gestión de familias, información nutricional y capacitación.
 - **Arquitectura:** portal para comedores con una **app móvil minimalista** y un **chatbot de WhatsApp con agentes de IA**, como dos interfaces de un mismo sistema.
-- **Responsabilidades:** el backend Laravel lo desarrolla el Banco (~85–90 % avanzado); el equipo de tesis hace **el frontend completo y los agentes de IA**.
 
 ## 3. Idea del proyecto
 Portal digital para los comedores de la red del Banco, con dos interfaces (app minimalista y chatbot de WhatsApp con agentes de IA), para digitalizar y agilizar la interacción con el Banco, reducir la intervención manual y facilitar el acceso a personas con distinto nivel de alfabetización digital.
@@ -33,8 +32,6 @@ Portal digital para los comedores de la red del Banco, con dos interfaces (app m
 ## 4. Herramientas y arquitectura técnica
 | Componente | Herramienta | Responsable |
 |---|---|---|
-| Backend | Laravel (ya desarrollado, ~85–90 %) | Banco de Alimentos |
-| Frontend / app móvil | A definir (desde cero) → **Expo / React Native** | Equipo de tesis |
 | Agentes conversacionales | GoDubi (o n8n, a evaluar) → **GoDubi** | Equipo de tesis |
 | Modelo de lenguaje | API de OpenAI (modelo económico) / alternativa DeepSeek | Equipo (API key del Banco) |
 | Canal conversacional | WhatsApp Business API | Integración conjunta |

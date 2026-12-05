@@ -3,7 +3,6 @@ import {
   Bell,
   Building2,
   CalendarDays,
-  ChefHat,
   ChevronRight,
   FileText,
   HeartHandshake,
@@ -13,10 +12,8 @@ import {
   Package,
   Salad,
   ShoppingCart,
-  Stethoscope,
   UserRound,
   Users,
-  Wrench,
 } from 'lucide-react-native';
 import { useState } from 'react';
 import { View } from 'react-native';
@@ -69,7 +66,6 @@ export default function MasScreen() {
           <ListItem icon={Package} title="Lo recibido" subtitle="Todo lo que llegó del Banco, por período" onPress={() => router.push('/recibido')} />
         ) : null}
         <ListItem icon={Salad} title="Nutrición" subtitle={features.recibido ? 'Cobertura por grupo de alimentos y cuota' : 'Cuota mensual y alimentación'} onPress={() => router.push('/nutricion')} />
-        <ListItem icon={ChefHat} title="Recetas" subtitle="Recetario y qué cocinar hoy" onPress={() => router.push('/recetas')} />
       </View>
 
       <SectionHeader title="Cuenta" />
@@ -79,16 +75,6 @@ export default function MasScreen() {
         <ListItem icon={LifeBuoy} title="Ayuda y contacto" onPress={() => router.push('/ayuda')} />
         <ListItem icon={LogOut} iconTone="destructive" title="Cerrar sesión" onPress={() => setConfirmOut(true)} chevron={false} />
       </View>
-
-      {__DEV__ ? (
-        <>
-          <SectionHeader title="Desarrollo" />
-          <View className="gap-2">
-            <ListItem icon={Stethoscope} title="Diagnóstico de la API" onPress={() => router.push('/dev/diagnostico')} />
-            <ListItem icon={Wrench} title="Componentes (UI)" onPress={() => router.push('/dev/ui')} />
-          </View>
-        </>
-      ) : null}
 
       <View className="items-center gap-1 pt-4">
         <HeartHandshake size={20} color={colors.mutedForeground} />

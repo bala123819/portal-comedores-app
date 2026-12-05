@@ -65,9 +65,6 @@ export default function RootLayout() {
               <Stack.Protected guard={status === 'signedIn' && !hasOrganization} redirectTo={home}>
                 <Stack.Screen name="sin-organizacion" />
               </Stack.Protected>
-              <Stack.Protected guard={__DEV__} redirectTo={home}>
-                <Stack.Screen name="dev" />
-              </Stack.Protected>
             </Stack>
           )}
           <ToastHost />

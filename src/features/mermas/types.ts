@@ -1,5 +1,5 @@
 /**
- * Tipos de respuesta escritos a mano (el spec no documenta respuestas, ver api-gaps G-01).
+ * Tipos de respuesta escritos a mano (el spec no documenta respuestas).
  * Solo se usan nombres de campo que aparecen en el OpenAPI (bodies, filtros, columnas de orden).
  * Todo lo que no está garantizado es opcional.
  */

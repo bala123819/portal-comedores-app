@@ -5,7 +5,7 @@ import { isApiError } from './api/errors';
 import { storage, STORAGE_KEYS } from './storage';
 
 /**
- * El cliente HTTP ya reintenta cada GET hasta 2 veces ante 500/429/red (docs/bda 4/6).
+ * El cliente HTTP ya reintenta cada GET hasta 2 veces ante 500/429/red.
  * Acá sólo se agrega un reintento más, espaciado, para cortes de red; nunca en ráfaga
  * (el servidor corta a 60 pedidos/min y responde 500).
  */

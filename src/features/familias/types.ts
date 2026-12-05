@@ -1,4 +1,4 @@
-/** Tipos según las respuestas REALES de `/org/families*` (docs/bda/03-familias-avisos.md). */
+/** Tipos según las respuestas REALES de `/org/families*`. */
 export type FamilyStatus = 'activa' | 'inactiva' | 'suspendida';
 export type FamilySource = 'manual' | 'program_enrollment' | 'all';
 
@@ -69,7 +69,7 @@ export interface Family {
   family_type_id?: string;
 }
 
-// ─── Requests de alta y edición (posts 5–7 de la API organizaciones en GoDubi) ──────────────
+// ─── Requests de alta y edición ──────────────
 // El OpenAPI no trae `/org/families` con escritura: los bodies se escriben a mano.
 
 export interface MemberInput {

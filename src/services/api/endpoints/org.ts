@@ -58,7 +58,7 @@ export const orgApi = {
   updateAddress: (body: AddressBody, key: string) =>
     api.put<UpdateAddressResponse>('/org/address', body, key),
 
-  // ─── Perfil de la organización (docs/bda/03-perfil-organizacion.md, post 3/14) ──
+  // ─── Perfil de la organización ──
   socialData: () => api.get<SocialData>('/org/social-data'),
   logistics: () => api.get<OrgLogistics>('/org/logistics'),
   updateLogistics: (body: UpdateLogisticsBody, key: string) =>
@@ -101,7 +101,7 @@ export const orgApi = {
   cancelAssignment: (assignmentId: string, body: CancelAssignmentBody, key: string) =>
     api.post<Assignment>(`/org/assignments/${id(assignmentId)}/cancel`, body, key),
 
-  // ─── Contactos: padrón de la organización (docs/bda/04-contactos.md) ───────
+  // ─── Contactos: padrón de la organización ───────
   /** Sin paginar. Trae `pickup_authorized` y `authorizations` (las da el Banco). */
   contacts: () => api.get<OrganizationContact[]>('/org/contacts'),
   /** 422 en `dni` si se repite dentro de la organización */
@@ -114,7 +114,7 @@ export const orgApi = {
   deleteContact: (contactId: string, key: string) =>
     api.del<unknown>(`/org/contacts/${id(contactId)}`, key),
 
-  /** Comunicación con el Banco (docs/bda/08-interacciones.md) */
+  /** Comunicación con el Banco */
   interactions: (page: number, perPage: number, f: InteractionsFilter = {}) =>
     api.getPage<Interaction>('/org/interactions', {
       page,
@@ -132,7 +132,7 @@ export const orgApi = {
   createInteraction: (body: CreateInteractionBody, key: string) =>
     api.post<Interaction>('/org/interactions', body, key),
 
-  // ─── Pedidos de mercadería (docs/bda/09-10-pedidos-mercaderia.md) ──────────
+  // ─── Pedidos de mercadería ──────────
   catalog: (page: number, perPage: number, f: CatalogFilter = {}) =>
     api.getPage<CatalogProduct>('/org/catalog', {
       page,
@@ -164,7 +164,7 @@ export const orgApi = {
   /** Remito en PDF, desde `lista_para_retiro` (`receipt_available`). Se descarga con el Bearer. */
   receiptPath: (distributionId: string) => `/org/distributions/${id(distributionId)}/receipt`,
 
-  // ─── Lo recibido y panel nutricional (docs/bda/11-recibido-nutricion.md) ────
+  // ─── Lo recibido y panel nutricional ────
   /** `data` trae `{ summary, items }` y la paginación viene en `meta`, afuera de `data`. */
   received: async (page: number, perPage: number, f: ReceivedFilter = {}): Promise<ReceivedPage> => {
     const res = await request<{ summary: ReceivedSummary; items: ReceivedItem[] }>('GET', '/org/received', {

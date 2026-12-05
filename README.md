@@ -3,7 +3,6 @@
 App para comedores y organizaciones sociales del **Banco de Alimentos**, sobre la **API Mermab**.
 Android, iOS y web (PWA) desde una sola base de código: Expo SDK 58 + Expo Router + TypeScript.
 
-> Fuente de verdad del backend: **`docs/bda/`** (guía del Banco, probada contra el servidor).
 
 ## Qué hace hoy (con la API real)
 
@@ -19,7 +18,7 @@ Android, iOS y web (PWA) desde una sola base de código: Expo SDK 58 + Expo Rout
 | Recetario | local (`src/data/recetas`), con escalado por cantidad de personas y modo cocina |
 | Asistente y WhatsApp | interfaz de agentes (simulada hasta tener endpoint) y `wa.me` |
 
-**Apagado hasta que el Banco lo habilite** (pantallas hechas, ver `docs/api-gaps.md` G-13): mermas y
+**Apagado hasta que el Banco lo habilite** (pantallas hechas): mermas y
 retiros, alta de familias, contactos, documentación, jornadas/talleres y endpoints de nutrición.
 Se activan sin tocar código con `EXPO_PUBLIC_ENABLE_MODULES` (ver `src/lib/features.ts`).
 
@@ -82,9 +81,8 @@ src/
   mocks/          API simulada con las formas reales
   data/recetas/   recetario (generado)
 docs/
-  bda/            guía del Banco (fuente de verdad)
   api/            OpenAPI, Postman, llms.txt
-  00-inventario.md, api-gaps.md, decisiones.md, mapa-pantallas.md
+  mapa-pantallas.md
 scripts/          smoke test, gen-api, convertir-recetas
 ```
 

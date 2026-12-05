@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 /**
- * Schema del recetario propio (la API Mermab no tiene recetas, ver api-gaps G-10).
+ * Schema del recetario propio (la API Mermab no tiene recetas).
  * Claves sin tildes por compatibilidad (`categoria`, `informacion_nutricional`).
  * Lo que no esté en la fuente queda opcional: no se inventa.
  */

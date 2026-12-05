@@ -1,6 +1,6 @@
 /**
  * Interacciones de la organización con el Banco, según las respuestas REALES de `/org/interactions`
- * (docs/bda/08-interacciones.md). No están en el OpenAPI: los tipos se escriben a mano.
+ * No están en el OpenAPI: los tipos se escriben a mano.
  */
 
 export const INTERACTION_TYPES = ['suceso', 'solicitud', 'consulta', 'reclamo'] as const;

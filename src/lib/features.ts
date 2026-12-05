@@ -1,5 +1,5 @@
 /**
- * Módulos de la app según lo que el backend del Banco ofrece HOY (docs/bda/01-guia.md §3 y §6).
+ * Módulos de la app según lo que el backend del Banco ofrece HOY.
  *
  * - Con la API real sólo se activan los módulos probados por el Banco.
  * - En modo mocks (EXPO_PUBLIC_USE_MOCKS=true) se activa todo: sirve de prototipo para la tesis
@@ -42,11 +42,11 @@ const mocksShowEverything = env.useMocks && process.env.EXPO_PUBLIC_MODULES_SCOP
 
 /**
  * Módulos que el Banco ya habilitó para el rol de organización, prendidos también con la API real.
- * - familiasAlta: alta, edición y baja de familias y miembros, desplegado el 2026-10-07 (aviso en GoDubi).
+ * - familiasAlta: alta, edición y baja de familias y miembros, desplegado el 2026-10-07.
  * - pedidos: catálogo, cupo, pedidos, cancelar y remito, verificado con GET contra la API el 2026-10-14 (D-14).
- * - contactos: CRUD de `/org/contacts` (post 4/14), verificado con GET contra la API el 2026-10-20 (D-16).
- * - recibido: lo recibido y panel nutricional (post 11/14), verificado con GET contra la API el 2026-10-20 (D-18).
- * - documentacion: requerimientos, documentos y ficha social en `/org/*` (post 3/14), verificado con GET el 2026-10-20 (D-21).
+ * - contactos: CRUD de `/org/contacts`, verificado con GET contra la API el 2026-10-20 (D-16).
+ * - recibido: lo recibido y panel nutricional, verificado con GET contra la API el 2026-10-20 (D-18).
+ * - documentacion: requerimientos, documentos y ficha social en `/org/*`, verificado con GET el 2026-10-20 (D-21).
  */
 const enabledInBackend = new Set<Module>(['familiasAlta', 'pedidos', 'contactos', 'recibido', 'documentacion']);
 

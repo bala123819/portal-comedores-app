@@ -32,7 +32,7 @@ import { colors } from '@/theme/tokens';
 import { router } from 'expo-router';
 
 /**
- * Panel nutricional (`GET /org/nutrition`, post 11/14): lo recibido de cada grupo en el mes contra lo
+ * Panel nutricional (`GET /org/nutrition`): lo recibido de cada grupo en el mes contra lo
  * que la organización necesita, con el porcentaje de cobertura.
  */
 function CoverageSection() {

@@ -365,7 +365,7 @@ export const transportVehicleTypeLabels: Record<string, string> = {
   otro: 'Otro',
 };
 
-// ─── Lo recibido y panel nutricional (docs/bda/11-recibido-nutricion.md) ───
+// ─── Lo recibido y panel nutricional ───
 /** Nombres de los grupos de `/org/nutrition` (la API los manda sin tildes: "Lacteos") */
 export const coverageGroupLabels: Record<string, string> = {
   cereales: 'Cereales',

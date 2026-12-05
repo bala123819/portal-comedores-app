@@ -58,7 +58,7 @@ export default function TabsLayout() {
       }}
     >
       <Tabs.Screen name="index" options={{ title: 'Inicio', tabBarIcon: tabIcon(House) }} />
-      {/* Mermas/retiros: sólo si el backend los habilita (hoy no, ver docs/bda 1/6 §6). `href: null` oculta la pestaña. */}
+      {/* Mermas/retiros: sólo si el backend los habilita (hoy no). `href: null` oculta la pestaña. */}
       <Tabs.Screen
         name="disponibles"
         options={{

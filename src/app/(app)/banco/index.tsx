@@ -43,7 +43,7 @@ function NewMessageShortcuts() {
 }
 
 /**
- * Comunicación con el Banco (docs/bda/08-interacciones.md): la organización cuenta un suceso,
+ * Comunicación con el Banco: la organización cuenta un suceso,
  * pide algo que no está en el catálogo, consulta o reclama, y ve si el Banco ya lo atendió.
  */
 export default function BancoScreen() {

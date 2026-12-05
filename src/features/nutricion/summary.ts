@@ -1,6 +1,6 @@
 /**
  * Normalización de los resúmenes nutricionales. La forma de `/nutrition/*` no está documentada
- * (G-01), así que se extrae lo que haya sin inventar datos:
+ * así que se extrae lo que haya sin inventar datos:
  * - números de primer nivel → tarjetas (con la clave humanizada)
  * - arrays de objetos con `code`/`name` y algún número → barras por grupo
  * Las unidades se muestran como indica la clave (kg, g, %), tal como vienen de la API.

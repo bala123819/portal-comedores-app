@@ -186,7 +186,7 @@ export default function OrganizacionScreen() {
   const stats = useOrgStats();
   const [editProfile, setEditProfile] = useState(false);
   const [editLogistics, setEditLogistics] = useState(false);
-  // Contactos: `/org/contacts` (docs/bda/04-contactos.md). Con el módulo apagado no se llaman.
+  // Contactos: `/org/contacts`. Con el módulo apagado no se llaman.
   const contacts = useContacts(features.contactos);
   const [editAddress, setEditAddress] = useState(false);
 

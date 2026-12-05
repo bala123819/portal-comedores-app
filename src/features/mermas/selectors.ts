@@ -1,7 +1,7 @@
 import type { Merma } from './types';
 
 /**
- * Accesos tolerantes a la forma de la respuesta (sin documentar, G-01): la relación puede venir
+ * Accesos tolerantes a la forma de la respuesta (sin documentar): la relación puede venir
  * anidada (`donor`, `donor_branch`) o solo con ids.
  */
 export function donorName(m: Merma): string | null {

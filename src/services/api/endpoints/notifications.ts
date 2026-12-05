@@ -22,7 +22,7 @@ export const notificationsApi = {
   remove: (notificationId: string, key: string) =>
     api.del<unknown>(`/notifications/${id(notificationId)}`, key),
   removeAll: (key: string) => api.del<unknown>('/notifications', key),
-  /** Solo Web Push (endpoint + keys). No acepta tokens de Expo (G-06). */
+  /** Solo Web Push (endpoint + keys). No acepta tokens de Expo. */
   subscribe: (body: PushSubscribeBody, key: string) =>
     api.post<unknown>('/notifications/subscribe', body, key),
   unsubscribe: (endpoint: string, key: string) =>

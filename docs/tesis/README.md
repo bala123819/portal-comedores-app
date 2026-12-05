@@ -15,16 +15,9 @@ para usarlo como material de la documentación final de la tesis (Banco de Alime
 
 Documentos relacionados (fuera de esta carpeta):
 - `docs/propuesta/` — **propuesta de tesis** acordada con el Banco (alcance oficial).
-- `docs/00-inventario.md` — relevamiento inicial de la API (Fase 0).
-- `docs/bda/` — guía de la API que mandó el Banco (fuente de verdad del backend).
-- `docs/api-gaps.md` — faltantes y bugs del backend, y qué pedirle al Banco.
-- `docs/decisiones.md` — decisiones técnicas numeradas (D-01, D-02…).
 - `docs/mapa-pantallas.md` — propuesta original de navegación.
-- `docs/agentes-contrato.md` — contrato entre la app y los agentes de IA.
-- `docs/godubi/` — documentación de GoDubi (plataforma de agentes) y su análisis.
 - `docs/asistente/` — **chat con el asistente dentro de la app**: guía de implementación (README) y contrato v2 de GoDubi.
 - `docs/agentes/` — diseño de cada agente (persona, instrucciones, conocimiento, casos de prueba).
-- `docs/comunicaciones/` — mensajes enviados al Banco y otros actores (registro de la coordinación).
 
 ## Cómo se mantiene (proceso)
 
@@ -32,7 +25,7 @@ Documentos relacionados (fuera de esta carpeta):
 2. **En el mismo commit** (o en el inmediato siguiente) se agrega la entrada en `bitacora.md` usando la plantilla de abajo.
 3. `npm run bitacora` lista los commits que todavía no tienen entrada; `npm run bitacora -- --write`
    agrega al final un esqueleto con hash, fecha, autoría y archivos tocados, para completar a mano.
-4. Si el cambio introduce una decisión, se numera en `docs/decisiones.md` y se referencia desde la entrada.
+4. Si el cambio introduce una decisión, se numera (D-xx, Anexo B de `capitulos/08-anexos.md`) y se referencia desde la entrada.
 5. Si hubo un problema técnico relevante, se registra en `problemas-y-soluciones.md` (P-xx) y se referencia.
 
 > Los commits que documentan la bitácora del propio commit anterior se registran agrupados en la
@@ -50,7 +43,7 @@ Documentos relacionados (fuera de esta carpeta):
 **Qué se hizo.**
 - …
 
-**Decisiones.** D-xx (ver docs/decisiones.md) …
+**Decisiones.** D-xx (Anexo B) …
 
 **Problemas y soluciones.** P-xx …
 

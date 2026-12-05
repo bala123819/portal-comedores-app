@@ -1,4 +1,4 @@
-/** Aviso según la respuesta REAL de `/notifications` (docs/bda/03-familias-avisos.md). */
+/** Aviso según la respuesta REAL de `/notifications`. */
 export interface AppNotification {
   id: string;
   type?: string | null;

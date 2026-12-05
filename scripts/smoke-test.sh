@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# smoke-test.sh — script del Banco de Alimentos (docs/bda/06-como-probar.md), sin cambios de lógica.
+# smoke-test.sh — script del Banco de Alimentos, sin cambios de lógica.
 # Recorre los endpoints de la app de organizaciones que HOY funcionan y dice PASS/FAIL en cada uno.
 #
 # Requiere: bash, curl y jq. Alternativa sin dependencias: `npm run smoke`.

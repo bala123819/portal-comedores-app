@@ -2,7 +2,7 @@ import type { Merma } from '@/features/mermas/types';
 
 /**
  * `pendiente` y `rechazada` están confirmados por el spec; `aprobada` y `cancelada` son inferidos
- * (api-gaps G-04). `lib/status.ts` tiene fallback para valores desconocidos.
+ * `lib/status.ts` tiene fallback para valores desconocidos.
  */
 export type ApplicationStatus = 'pendiente' | 'aprobada' | 'rechazada' | 'cancelada';
 

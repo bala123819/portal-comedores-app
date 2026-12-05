@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 /**
  * Usuario de `GET /auth/me` y `POST /auth/login` (`data.user`), según las respuestas reales
- * (docs/bda/02-sesion-perfil-organizacion.md). Se valida lo mínimo y se deja pasar el resto.
+ * Se valida lo mínimo y se deja pasar el resto.
  */
 export const meSchema = z.looseObject({
   id: z.string(),

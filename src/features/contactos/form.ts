@@ -48,7 +48,7 @@ export function contactBody(v: ContactValues): ContactBody {
   };
 }
 
-/** Texto de la solicitud al Banco para que autorice a una persona a retirar (post 4/14 → post 8/14) */
+/** Texto de la solicitud al Banco para que autorice a una persona a retirar */
 export function authorizationRequest(c: Pick<OrganizationContact, 'name' | 'dni' | 'position'>) {
   return {
     tipo: 'solicitud',

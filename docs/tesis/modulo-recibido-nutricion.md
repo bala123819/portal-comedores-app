@@ -4,8 +4,8 @@ Registro de lo que se hizo para el **Pilar 1** del reparto del equipo: que la or
 
 - **Fecha:** 2026-10-20 · **Rama:** `recibido-nutricion`
 - **Autoría:** Tomás Balardini, con asistencia de IA (Claude Code)
-- **Fuente de verdad:** post 11/14 de la guía del Banco en GoDubi (orden #1149), copiado en [`docs/bda/11-recibido-nutricion.md`](../bda/11-recibido-nutricion.md)
-- **Decisiones:** D-18, D-19 y D-20 en [`docs/decisiones.md`](../decisiones.md) · **Problemas:** P-20 y P-21 · **Observaciones del backend:** G-19 en [`docs/api-gaps.md`](../api-gaps.md)
+- **Fuente de verdad:** post 11/14 de la guía del Banco en GoDubi (orden #1149)
+- **Decisiones:** D-18, D-19 y D-20 (Anexo B) · **Problemas:** P-20 y P-21 · **Observaciones del backend:** G-19
 
 ---
 

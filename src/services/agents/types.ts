@@ -3,7 +3,6 @@ import type { FoodItem } from '@/lib/recipe-match';
 /**
  * Contrato del frontend con los agentes (GoDubi / n8n). Los agentes viven fuera de este repo.
  * Se manda solo el contexto mínimo (ids), nunca el token del usuario ni secretos.
- * Contrato HTTP propuesto: docs/agentes-contrato.md
  */
 export interface AgentContext {
   organizationId?: string | null;

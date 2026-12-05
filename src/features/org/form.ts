@@ -1,6 +1,6 @@
 /**
- * Formularios del perfil de la organización (post 3/14): valores del form ⇄ cuerpo de la API.
- * Se mandan sólo los campos que cambiaron (como en familias, G-15: un `""` o `null` borra el dato).
+ * Formularios del perfil de la organización: valores del form ⇄ cuerpo de la API.
+ * Se mandan sólo los campos que cambiaron (como en familias: un `""` o `null` borra el dato).
  */
 import { z } from 'zod';
 import {

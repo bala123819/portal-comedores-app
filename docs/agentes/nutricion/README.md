@@ -4,7 +4,7 @@ Primer agente del proyecto. Responde **qué cocinar** con lo que tiene el comedo
 adaptado a **quiénes comen** (edades, celiaquía, diabetes, embarazo, lactancia, intolerancia a la lactosa), y
 preguntas de nutrición en lenguaje simple.
 
-> Las pantallas de GoDubi se describen según su documentación (`docs/godubi/`). Los nombres exactos de los botones
+> Las pantallas de GoDubi se describen según su documentación. Los nombres exactos de los botones
 > pueden variar: si algo no coincide, anotarlo acá.
 
 ## Archivos de esta carpeta
@@ -48,7 +48,6 @@ Cargar en el knowledge base del worker:
 
 Dos formas de cargarlo:
 - **Desde la UI** de GoDubi (subiendo los archivos al knowledge base o a la orden).
-- **Desde Claude Code por MCP** (lo hago yo): ver paso 7.
 
 ### Paso 6 · Probar el worker
 Mandarle consultas con este formato (es lo que va a mandar el gateway desde la app):
@@ -72,13 +71,10 @@ Pregunta: ¿Qué cocino hoy?
 En una terminal, en la carpeta del proyecto:
 ```bash
 claude mcp add --transport http godubi https://mcp.godubi.com/mcp
-```
-Después abrir `claude` en esa terminal, escribir `/mcp` → `godubi` → autenticar → en el navegador elegir el worker **Nutrición y Cocina** → Aprobar. Abrir una conversación nueva conmigo y pedirme "listá las herramientas del servidor godubi". Con eso puedo: cargar el knowledge base (`knowledge_save`), probar búsquedas (`knowledge_search`) y leer archivos de la orden (`file_read`).
 
-> Ojo: conectado por MCP, yo actúo **como** el worker (uso sus herramientas), pero no ejecuto su modelo. Las respuestas del agente con su modelo se prueban desde GoDubi (paso 6) o, más adelante, desde el gateway.
 
 ### Paso 8 · Conectar con la app (después)
-Gateway propio que recibe la consulta de la app (con los datos de demografía de la organización logueada), arma el texto del paso 6, delega en el worker y devuelve el JSON. Ver `docs/godubi/analisis.md` y `docs/agentes-contrato.md`.
+Gateway propio que recibe la consulta de la app (con los datos de demografía de la organización logueada), arma el texto del paso 6, delega en el worker y devuelve el JSON.
 
 ## Por qué así (para la tesis)
 - **No se entrena un modelo:** se combina un modelo general con instrucciones (persona), conocimiento propio (RAG) y el contexto de cada organización. Es más barato, se actualiza subiendo documentos y se puede auditar.

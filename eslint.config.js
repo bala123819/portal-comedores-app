@@ -7,6 +7,6 @@ module.exports = defineConfig([
   expoConfig,
   prettierConfig,
   {
-    ignores: ['dist/*', '.expo/*', 'example/*', 'docs/*', 'src/services/api/schema.d.ts'],
+    ignores: ['dist/*', '.expo/*', 'example/*', 'docs/*', 'backend/*', 'src/services/api/schema.d.ts'],
   },
 ]);

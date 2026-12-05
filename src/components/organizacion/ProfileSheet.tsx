@@ -11,7 +11,7 @@ import { humanMessage, isApiError } from '@/services/api/errors';
 import { applyFieldErrors } from '@/services/api/use-action';
 
 /**
- * Edición de `PUT /org/profile` (post 3/14): sólo lo que la organización puede cambiar.
+ * Edición de `PUT /org/profile`: sólo lo que la organización puede cambiar.
  * Nombre, CUIT, tipo, vehículo propio y cuota los maneja el Banco (422 `FIELD_NOT_EDITABLE`).
  */
 export function ProfileSheet({ org, onClose }: { org: Organization; onClose: () => void }) {

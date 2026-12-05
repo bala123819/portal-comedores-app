@@ -4,8 +4,8 @@ Registro de todo lo que se hizo para el frontend de **pedidos de mercadería**: 
 
 - **Fecha:** 2026-10-14 · **Rama:** `mercaderias`
 - **Autoría:** Julieta Leiro, con asistencia de IA (Claude Code)
-- **Fuente de verdad:** posts 9/14 y 10/14 de la guía del Banco en GoDubi (orden #1149), copiados en [`docs/bda/09-10-pedidos-mercaderia.md`](../bda/09-10-pedidos-mercaderia.md)
-- **Decisiones:** D-14 y D-15 en [`docs/decisiones.md`](../decisiones.md) · **Observaciones del backend:** G-17 en [`docs/api-gaps.md`](../api-gaps.md)
+- **Fuente de verdad:** posts 9/14 y 10/14 de la guía del Banco en GoDubi (orden #1149)
+- **Decisiones:** D-14 y D-15 (Anexo B) · **Observaciones del backend:** G-17
 
 > **Bitácora:** estos cambios todavía no están commiteados. Al commitear, agregar la entrada en `bitacora.md` (plantilla en `README.md`) apuntando a este documento, y correr `npm run bitacora`.
 
@@ -84,7 +84,6 @@ Se reutilizó el sistema de diseño existente sin agregar estilos nuevos:
 | `src/app/(app)/pedido/nuevo.tsx` | Paso 1: catálogo |
 | `src/app/(app)/pedido/confirmar.tsx` | Paso 2: revisar y enviar |
 | `src/app/(app)/pedido/[id].tsx` | Detalle, remito y cancelación |
-| `docs/bda/09-10-pedidos-mercaderia.md` | Copia de la especificación del Banco (posts 9 y 10) |
 | `docs/tesis/modulo-pedidos-mercaderia.md` | Este documento |
 
 ### Modificados
@@ -102,7 +101,7 @@ Se reutilizó el sistema de diseño existente sin agregar estilos nuevos:
 | `src/app/(app)/(tabs)/mas.tsx` | Entrada "Pedidos de mercadería" cuando la pestaña está oculta |
 | `src/features/notificaciones/types.ts`, `src/app/(app)/notificaciones.tsx` | El aviso con `distribution_id` abre el pedido |
 | `src/mocks/data.ts`, `src/mocks/handler.ts` | Catálogo, cupo y 4 pedidos de ejemplo (pendiente, listo para retirar, entregado, rechazado); rutas con las reglas del Banco (validaciones, 422 `TOO_MANY_OPEN_REQUESTS`, `warnings`, 409 `DISTRIBUTION_NOT_CANCELLABLE`, remito sólo si está listo) |
-| `docs/decisiones.md`, `docs/api-gaps.md`, `docs/bda/README.md`, `docs/tesis/README.md` | D-14, D-15, G-17 e índices |
+| `docs/tesis/README.md` | D-14, D-15, G-17 e índices |
 
 ## 5. Reglas del Banco y cómo se cumplen
 

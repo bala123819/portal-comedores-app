@@ -25,7 +25,7 @@ function openItem(item: ReceivedItem): (() => void) | undefined {
 
 /**
  * Lo recibido (`GET /org/received`): pedidos entregados y mermas retiradas en un período, con el
- * resumen del período entero (docs/bda/11-recibido-nutricion.md).
+ * resumen del período entero.
  */
 export default function RecibidoScreen() {
   const [period, setPeriod] = useState<ReceivedPeriodKey>('90d');

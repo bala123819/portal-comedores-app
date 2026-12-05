@@ -50,7 +50,7 @@ export default function LoginScreen() {
     try {
       await signIn(email.trim(), password);
     } catch (e) {
-      // Clave incorrecta: el servidor responde 422 con el mensaje en `errors.email` (docs/bda 2/6).
+      // Clave incorrecta: el servidor responde 422 con el mensaje en `errors.email`.
       const credentials =
         isApiError(e) &&
         (e.kind === 'unauthorized' ||

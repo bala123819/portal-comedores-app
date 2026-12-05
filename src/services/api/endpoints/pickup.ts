@@ -8,7 +8,7 @@ const id = (v: string) => encodeURIComponent(v);
 
 /**
  * Quién retira una merma asignada (módulo `mermas`, apagado con la API real).
- * El padrón de contactos se migró a `/org/contacts` (orgApi.contacts, docs/bda/04-contactos.md):
+ * El padrón de contactos se migró a `/org/contacts` (orgApi.contacts):
  * autorizar a retirar lo hace el Banco, la app ya no llama a `/organizations/{id}/contacts*`.
  */
 export const pickupApi = {

@@ -2,8 +2,8 @@ import { View } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 /**
- * Isotipo del Banco de Alimentos / Mermab (vectorial), el mismo del favicon publicado por el Banco
- * en GoDubi (orden 1149). Se dibuja con `react-native-svg`, así se ve nítido en cualquier tamaño.
+ * Isotipo del Banco de Alimentos / Mermab (vectorial), el mismo del favicon del Banco.
+ * Se dibuja con `react-native-svg`, así se ve nítido en cualquier tamaño.
  * `inverted`: versión blanca para poner sobre el verde.
  */
 export function BrandMark({ size = 40, inverted = false }: { size?: number; inverted?: boolean }) {

@@ -138,7 +138,7 @@ async function main() {
   await call('GET', '/org/families/00000000-0000-4000-8000-000000000000');
   expect('GET  /org/families/{uuid inexistente} da 404', 404);
 
-  // Lo recibido y panel nutricional (post 11/14): sólo lecturas, con la forma que espera la app
+  // Lo recibido y panel nutricional: sólo lecturas, con la forma que espera la app
   await call('GET', '/org/received?per_page=5');
   expect(
     'GET  /org/received',
@@ -198,7 +198,7 @@ async function main() {
   process.exit(fail ? 1 : 0);
 }
 
-/** Alta, edición y baja de familias y miembros (posts 5–7 de la API organizaciones en GoDubi). */
+/** Alta, edición y baja de familias y miembros. */
 async function familiasEscritura() {
   console.log('\n— Escritura de familias (--familias) —');
   // DNIs al azar en el rango 97.xxx.xxx para no chocar con datos cargados

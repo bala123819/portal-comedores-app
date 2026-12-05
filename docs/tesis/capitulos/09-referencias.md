@@ -1,8 +1,8 @@
 # Referencias
 
-Banco de Alimentos. (2026a). *API de la app de organizaciones: guía para empezar* (documentos 1 a 6) [Documentación técnica interna]. Copia en `docs/bda/`.
+Banco de Alimentos. (2026a). *API de la app de organizaciones: guía para empezar* (documentos 1 a 6) [Documentación técnica interna].
 
-Banco de Alimentos. (2026b). *API organizaciones (1/14 a 14/14)* [Serie de documentación técnica interna, publicada el 7 de octubre de 2026]. Copia parcial en `docs/bda/`.
+Banco de Alimentos. (2026b). *API organizaciones (1/14 a 14/14)* [Serie de documentación técnica interna, publicada el 7 de octubre de 2026].
 
 Expo. (2026). *Expo SDK 58 documentation*. https://docs.expo.dev/versions/v58.0.0/
 

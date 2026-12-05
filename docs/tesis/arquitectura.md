@@ -37,7 +37,6 @@ Celular (Android/iOS) · Navegador (PWA)
 | Listas | FlashList | Rendimiento en celulares de gama baja |
 | Íconos | lucide-react-native | Livianos y consistentes |
 
-Ver también `docs/decisiones.md`.
 
 ## 3. Capas y carpetas
 

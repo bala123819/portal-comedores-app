@@ -35,7 +35,7 @@ documentación y ficha social; jornadas y talleres; datos nutricionales de produ
 - Reducir el tamaño de la versión web (4,6 MB).
 - Cargar los recetarios reales.
 
-### Backend (Banco de Alimentos) — ver `docs/api-gaps.md` G-12 y G-13
+### Backend (Banco de Alimentos)
 - Habilitar mermas y retiros para el rol de organización.
 - Documentos, jornadas (la escritura de familias se habilitó el 2026-10-07; los contactos, el 2026-10-20).
 - Push nativo y clave VAPID; recuperar contraseña.
@@ -43,5 +43,5 @@ documentación y ficha social; jornadas y talleres; datos nutricionales de produ
 
 ### Agentes de IA y WhatsApp
 - Construir los agentes (recetas, nutrición, operación) en GoDubi/n8n.
-- Endpoint HTTP para la app (contrato propuesto en `docs/agentes-contrato.md`, v1).
+- Endpoint HTTP para la app.
 - Número de WhatsApp del chatbot. Brief de GoDubi.

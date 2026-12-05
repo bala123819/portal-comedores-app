@@ -1,6 +1,6 @@
 /**
  * Tipos de la organización según las respuestas REALES del portal (`/org/profile`, `/org/logistics`,
- * `/org/social-data`, `/org/documents`, `/org/requirements`): docs/bda/03-perfil-organizacion.md (post 3/14).
+ * `/org/social-data`, `/org/documents`, `/org/requirements`).
  */
 export type OrganizationStatus = 'pendiente' | 'verificada' | 'aprobada' | 'suspendida' | 'inactiva';
 
@@ -66,7 +66,7 @@ export const PICKUP_DAYS = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes',
 export type PickupDay = (typeof PICKUP_DAYS)[number];
 
 /**
- * `PUT /org/profile` (post 3/14). Sólo estos campos: cualquier otro responde
+ * `PUT /org/profile`. Sólo estos campos: cualquier otro responde
  * 422 `FIELD_NOT_EDITABLE` (lo cambia el Banco). Horas en "HH:MM".
  */
 export interface UpdateProfileBody {

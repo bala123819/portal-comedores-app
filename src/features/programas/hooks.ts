@@ -8,7 +8,7 @@ export function useCollectionSessions(orgId: string | null) {
     queryKey: qk.sessions,
     queryFn: async () => {
       const page = await programsApi.sessions();
-      // El endpoint no filtra por organización (G-09): nos quedamos con las nuestras.
+      // El endpoint no filtra por organización: nos quedamos con las nuestras.
       return page.items.filter((s) => !s.organization_id || s.organization_id === orgId);
     },
     retry: false,

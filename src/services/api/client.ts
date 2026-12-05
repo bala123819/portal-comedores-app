@@ -1,5 +1,5 @@
 /**
- * Cliente HTTP de la API Mermab, ajustado a las reglas del Banco (docs/bda/04-05-cliente-y-uso.md).
+ * Cliente HTTP de la API Mermab, ajustado a las reglas del Banco.
  *
  * - Headers: `Accept` (+ `Content-Type` si hay body), `Authorization: Bearer` (Sanctum).
  *   NUNCA `X-API-Key` (son credenciales máquina-a-máquina del tenant).
@@ -167,7 +167,7 @@ export async function request<T>(
       continue;
     }
 
-    // La guía nueva (posts 1/14) manda `error_code` en las reglas de negocio: se ramifica por él.
+    // El servidor manda `error_code` en las reglas de negocio: se ramifica por él.
     const code = json?.error_code ?? json?.code ?? json?.error;
     if (res.status === 400 && (code === 'IDEMPOTENCY_KEY_REQUIRED' || /idempotency/i.test(text))) {
       console.error(`[api] BUG: ${method} ${path} requiere Idempotency-Key`);
@@ -250,5 +250,5 @@ export const api = {
 };
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-/** Un id que no es UUID hace que el servidor responda 500: validarlo antes (docs/bda trampa 2). */
+/** Un id que no es UUID hace que el servidor responda 500: validarlo antes. */
 export const isUuid = (v: string) => UUID_RE.test(v);

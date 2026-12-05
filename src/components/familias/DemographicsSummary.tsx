@@ -6,7 +6,7 @@ import { formatNumber } from '@/lib/format';
 import { ageGroupLabels, label, specialConditionLabels } from '@/lib/labels';
 import { colors } from '@/theme/tokens';
 
-/** Resumen de `GET /org/families/demographics` (forma real, docs/bda 3/6) */
+/** Resumen de `GET /org/families/demographics` (forma real) */
 export function DemographicsSummary({ data, compact }: { data: Demographics; compact?: boolean }) {
   const ages = Object.entries(data.age_groups ?? {}).filter(([, n]) => (n ?? 0) > 0) as [string, number][];
   const maxAge = Math.max(1, ...ages.map(([, n]) => n));

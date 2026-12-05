@@ -5,7 +5,7 @@ Implementación del chat con el asistente del comedor (GoDubi) según la **guía
 ([asistente-contrato.ts](asistente-contrato.ts), copia exacta del adjunto, SHA-256 `abcb4aac…f7738`).
 
 - **Fecha:** 2026-11-11 · **Autoría:** Martina Gonella (+ asistencia de IA: Claude Code)
-- **Decisión:** D-23 en [docs/decisiones.md](../decisiones.md) · **Problemas:** P-25, P-26 y P-27 en
+- **Decisión:** D-23 en el Anexo B ([08-anexos.md](../tesis/capitulos/08-anexos.md)) · **Problemas:** P-25, P-26 y P-27 en
   [problemas-y-soluciones.md](../tesis/problemas-y-soluciones.md)
 
 ---

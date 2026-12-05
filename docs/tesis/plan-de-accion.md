@@ -1,7 +1,7 @@
 # Plan de acción hacia la entrega (noviembre 2026)
 
 **Fecha:** 2026-10-02 · **Base:** [propuesta de tesis](../propuesta/propuesta-tesis.md) (reunión del 8/9 con el Banco),
-guía de la API del Banco (`docs/bda/`), documentación de GoDubi (`docs/godubi/`) y estado del código.
+guía de la API del Banco, documentación de GoDubi y estado del código.
 
 ## 1. Lectura clave de la propuesta
 
@@ -67,7 +67,7 @@ guía de la API del Banco (`docs/bda/`), documentación de GoDubi (`docs/godubi/
 
 | Semana | Foco | Entregables |
 |---|---|---|
-| **1 · 2–9 oct** | Alineación y decisiones | Enviar mensaje al Banco (+ esta brecha: pedidos y alta de familias); decidir A–E; reunión con área social agendada; GoDubi: orden "Portal Comedores" + worker Recetas + conexión MCP; contratos propuestos para pedidos, muro, stock y cursos (`docs/api-gaps.md`) |
+| **1 · 2–9 oct** | Alineación y decisiones | Enviar mensaje al Banco (+ esta brecha: pedidos y alta de familias); decidir A–E; reunión con área social agendada; GoDubi: orden "Portal Comedores" + worker Recetas + conexión MCP; contratos propuestos para pedidos, muro, stock y cursos |
 | **2 · 9–16 oct** | Primer agente + pedidos en la app | Agente de Recetas funcionando en GoDubi (knowledge base); pantallas de **Nuevo pedido** y **Mis pedidos** (con datos simulados hasta tener backend); gateway app ↔ GoDubi |
 | **3 · 16–23 oct** | Agentes de pedidos y familias | Agente de pedido conversacional; agente de registro de familia por texto/audio; canal WhatsApp o Telegram conectado |
 | **4 · 23–30 oct** | Módulos nuevos | Muro de necesidades, stock interno (versión acotada) y cursos en la app (+ backend propio si aplica); panel nutricional con cobertura |

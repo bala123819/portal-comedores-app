@@ -5,7 +5,7 @@ import { features } from '@/lib/features';
 import { colors } from '@/theme/tokens';
 
 /**
- * Las pantallas de módulos que el backend no ofrece hoy (docs/bda 1/6 §6) quedan protegidas:
+ * Las pantallas de módulos que el backend no ofrece hoy quedan protegidas:
  * no se pueden abrir ni por URL mientras su módulo esté apagado (ver src/lib/features.ts).
  *
  * Encima de todas las pantallas va el botón flotante del asistente (AgentFab).

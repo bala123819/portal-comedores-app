@@ -41,7 +41,7 @@ function pickupDays(): string[] {
   );
 }
 
-/** Campos de `POST /org/distributions` además de `items` (docs/bda/09-10, post 9). */
+/** Campos de `POST /org/distributions` además de `items`. */
 const schema = z
   .object({
     requested_distribution_date: z.string().min(1, 'Elegí el día de retiro'),

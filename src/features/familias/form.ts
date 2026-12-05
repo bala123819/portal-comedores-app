@@ -1,6 +1,5 @@
 /**
- * Reglas de los formularios de familias y miembros (alta, edición), según `form-config`
- * y los posts 5–7 de la API organizaciones en GoDubi.
+ * Reglas de los formularios de familias y miembros (alta, edición), según `form-config`.
  */
 import { z } from 'zod';
 import { isApiError } from '@/services/api/errors';

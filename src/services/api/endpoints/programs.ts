@@ -7,7 +7,7 @@ export const programsApi = {
   programs: () => api.getPage<Program>('/programs', { per_page: 50 }),
   trainings: (programId: string) =>
     api.getPage<Training>(`/programs/${id(programId)}/trainings`, { per_page: 50 }),
-  /** Sin filtros documentados (G-09): se filtra por organización del lado del cliente */
+  /** Sin filtros documentados: se filtra por organización del lado del cliente */
   sessions: () => api.getPage<CollectionSession>('/collection-sessions', { per_page: 50 }),
   /** "La organización confirma su asistencia anticipadamente" */
   confirmSession: (sessionId: string, key: string) =>

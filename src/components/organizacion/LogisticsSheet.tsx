@@ -17,7 +17,7 @@ import { humanMessage, isApiError } from '@/services/api/errors';
 
 type TextField = 'transport_notes' | 'operational_contact_name' | 'operational_contact_phone' | 'operational_contact_email';
 
-/** Edición de `PUT /org/logistics` (post 3/14): frío, transporte y contacto operativo */
+/** Edición de `PUT /org/logistics`: frío, transporte y contacto operativo */
 export function LogisticsSheet({ logistics, onClose }: { logistics: OrgLogistics | undefined; onClose: () => void }) {
   const initial = useMemo(() => logisticsDefaults(logistics), [logistics]);
   const update = useUpdateLogistics(onClose);
@@ -36,7 +36,7 @@ export function LogisticsSheet({ logistics, onClose }: { logistics: OrgLogistics
     }
     update.mutate(body, {
       onError: (e) => {
-        // Los 422 de este endpoint llegan en inglés (G-20): se marca el campo con un mensaje propio
+        // Los 422 de este endpoint llegan en inglés: se marca el campo con un mensaje propio
         if (isApiError(e) && e.fieldErrors) {
           const fields = Object.keys(e.fieldErrors).filter((f): f is keyof LogisticsValues => f in initial);
           fields.forEach((f) => setError(f, { type: 'server', message: 'Revisá este dato' }));

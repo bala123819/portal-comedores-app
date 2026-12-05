@@ -5,7 +5,6 @@
  * módulo admin comparten "completarAsignacin"), y openapi-typescript fusiona las operaciones
  * que comparten id: el body de /org/.../complete terminaba siendo el del admin.
  * Antes de generar, se renombra cada duplicado con un sufijo derivado de su ruta.
- * Ver docs/api-gaps.md (G-07).
  */
 import { execSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';

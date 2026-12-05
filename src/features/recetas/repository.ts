@@ -1,7 +1,7 @@
 /**
  * Capa de datos del recetario detrás de una interfaz: hoy viene del JSON local
  * (`src/data/recetas`, generado por `npm run recetas:convertir`); mañana puede venir de la API
- * (propuesta en api-gaps G-10) o de un endpoint de n8n sin tocar las pantallas.
+ * o de un endpoint de n8n sin tocar las pantallas.
  */
 import { recetasData } from '@/data/recetas';
 import { matchRecipes, normalize, type FoodItem, type RecipeMatch } from '@/lib/recipe-match';

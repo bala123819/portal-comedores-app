@@ -32,7 +32,7 @@ const isoAt = (offset: number, hour: string) => {
 export const ORG_ID = 'org-0001';
 
 export function createMockDb() {
-  // Formas tomadas de las respuestas reales (docs/bda/02-sesion-perfil-organizacion.md)
+  // Formas tomadas de las respuestas reales
   const organization: Organization = {
     id: ORG_ID,
     name: 'Comedor Los Girasoles',
@@ -251,7 +251,7 @@ export function createMockDb() {
   ];
 
   const contacts: OrganizationContact[] = [
-    // Formas de /org/contacts (docs/bda/04-contactos.md). Ids UUID como en la API real.
+    // Formas de /org/contacts. Ids UUID como en la API real.
     { id: 'c0a1c000-0000-4000-8000-000000000001', name: 'Marta Gómez', position: 'Referente', phone: '221 555-0101', email: 'marta@girasoles.test', dni: '22111222', is_primary: true, pickup_authorized: false, authorizations: [] },
     { id: 'c0a1c000-0000-4000-8000-000000000002', name: 'Carlos Pérez', position: 'Voluntario', phone: '221 555-0102', email: null, dni: '28123456', is_primary: false, pickup_authorized: true, authorizations: [{ scope_type: 'all', valid_from: null, valid_until: null }] },
     { id: 'c0a1c000-0000-4000-8000-000000000003', name: 'Lucía Fernández', position: 'Cocinera', phone: null, email: null, dni: null, is_primary: false, pickup_authorized: false, authorizations: [] },
@@ -274,7 +274,7 @@ export function createMockDb() {
     { id: 'ng-5', name: 'Aceites y grasas', code: 'aceites', daily_recommended_grams: 30, color: '#2A6F4F', display_order: 5 },
   ];
 
-  // Formas de /org/families (docs/bda/03-familias-avisos.md). Ids UUID como en la API real.
+  // Formas de /org/families. Ids UUID como en la API real.
   const member = (m: Partial<FamilyMember> & Pick<FamilyMember, 'id' | 'first_name' | 'last_name'>): FamilyMember => ({
     full_name: `${m.first_name} ${m.last_name}`,
     document_type: 'dni',
@@ -378,7 +378,7 @@ export function createMockDb() {
     },
   ];
 
-  // Formas de docs/bda/03-perfil-organizacion.md (post 3/14)
+  // Formas del perfil de la organización
   const documents: OrganizationDocument[] = [
     {
       id: 'b1c2d3e4-0000-4000-8000-000000000001',
@@ -443,7 +443,7 @@ export function createMockDb() {
     ],
   };
 
-  // Formas de docs/bda/08-interacciones.md
+  // Formas de las interacciones
   const coordinadora = { id: 'e2e1ba9d-852a-4cc7-89e5-3ca84e1c5598', name: 'Marta Coordinadora' };
   const interactions: Interaction[] = [
     { id: '12dccc21-f38f-46c7-b1bf-a83d77f8667d', interaction_type: 'suceso', type_label: 'Suceso', title: 'Se cortó la luz en el comedor', notes: 'Perdimos parte de la mercadería fresca.', status: 'pendiente', attended_at: null, created_by: coordinadora, created_at: isoAt(0, '09:40') },

@@ -25,7 +25,7 @@ export interface Page<T> {
 export type QueryParams = Record<string, string | number | boolean | null | undefined>;
 
 // ─── Tipos derivados del OpenAPI (requests) ────────────────────────────────
-// El spec no documenta respuestas (ver docs/api-gaps.md G-01), pero sí bodies y query params:
+// El spec no documenta respuestas, pero sí bodies y query params:
 // los usamos para que cada request mande exactamente los campos que acepta el backend.
 
 type ApiPaths = keyof paths;

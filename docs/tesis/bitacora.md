@@ -1,8 +1,8 @@
 # Bitácora de desarrollo — Portal Comedores (frontend)
 
 Registro cronológico de cada commit y de los hitos sin commit. Las entradas más nuevas van al final.
-Formato y proceso: ver [README.md](README.md). Referencias: decisiones `D-xx` en `docs/decisiones.md`,
-problemas `P-xx` en [problemas-y-soluciones.md](problemas-y-soluciones.md), faltantes del backend `G-xx` en `docs/api-gaps.md`.
+Formato y proceso: ver [README.md](README.md). Referencias: decisiones `D-xx` en el Anexo B (`capitulos/08-anexos.md`),
+problemas `P-xx` en [problemas-y-soluciones.md](problemas-y-soluciones.md), faltantes del backend `G-xx`.
 
 ---
 
@@ -60,9 +60,6 @@ Reunión del equipo (Balardini Tomás, Martina Gonella, Julieta Leiro) con Santi
 - Descarga de la documentación pública de la API a `docs/api/`: `llms.txt` (convenciones), `openapi.yaml` (contrato, 522 operaciones) y `collection.json` (Postman).
 - Análisis del OpenAPI con scripts: operaciones por módulo, bodies, parámetros, enums.
 - Verificación en vivo sin credenciales: `GET /health` responde OK; las rutas `/org/*` piden sesión (401).
-- `docs/00-inventario.md`: módulos útiles para una organización, endpoints a usar (método, ruta, body, notas), entidades, enums, máquinas de estado, reglas de negocio y dudas.
-- `docs/api-gaps.md`: 11 faltantes (G-01 a G-11).
-- `docs/decisiones.md`: decisiones D-01 a D-06.
 - `docs/mapa-pantallas.md`: propuesta de navegación y pantallas.
 
 **Hallazgos principales.**
@@ -75,7 +72,7 @@ Reunión del equipo (Balardini Tomás, Martina Gonella, Julieta Leiro) con Santi
 
 **Verificación.** No aplica (sólo documentación).
 
-**Archivos principales.** `docs/00-inventario.md`, `docs/api-gaps.md`, `docs/decisiones.md`, `docs/mapa-pantallas.md`, `docs/api/*`.
+**Archivos principales.** `docs/mapa-pantallas.md`, `docs/api/*`.
 
 ---
 
@@ -121,7 +118,7 @@ El equipo del Banco envió 6 posts con la guía de la API para la app de organiz
 **Objetivo.** Que la app use exactamente lo que el backend del Banco ofrece hoy, con las formas reales de las respuestas y respetando sus reglas y bugs conocidos.
 
 **Qué se hizo.**
-- `docs/bda/`: la guía del Banco guardada como fuente de verdad (sin la clave). `scripts/smoke-test.sh` (script del Banco) y `npm run smoke` (equivalente en TypeScript, sin `jq`), que reemplaza al `check:api` anterior.
+- `scripts/smoke-test.sh` (script del Banco) y `npm run smoke` (equivalente en TypeScript, sin `jq`), que reemplaza al `check:api` anterior.
 - **Cliente HTTP** ajustado a las reglas del Banco: autolímite de 50 pedidos/min, reintento de GET ante 500/429/red, `Idempotency-Key` en todo POST, dos formas de paginación, rechazo de ids no UUID.
 - **Tipos y mocks** con las formas reales: login (`access_token`), `/auth/me`, `/org/profile` (`{organization, user}`), `/org/stats` (bloques en español; sólo `impacto` útil), familias (`total_members`, `family_type`, `head_of_household`, `age`), demografía (edades, condiciones especiales, tipos de familia), avisos (paginación anidada, `body`, `is_read`).
 - **Interruptores por módulo** (`src/lib/features.ts`): mermas/retiros, alta de familias, contactos, documentación, jornadas y nutrición quedan apagados con la API real (no se llaman) y protegidos por ruta; visibles en modo simulado.
@@ -135,7 +132,7 @@ El equipo del Banco envió 6 posts con la guía de la API para la app de organiz
 
 **Pendientes.** Correr `npm run smoke:samples` y probar la app con el usuario real. Prueba en celular. Recetarios reales. Agentes.
 
-**Archivos principales.** `src/services/api/client.ts`, `src/lib/features.ts`, `src/features/*/types.ts`, `src/mocks/*`, `src/app/(app)/(tabs)/*`, `src/app/(app)/familia/*`, `src/app/(app)/organizacion.tsx`, `src/app/(app)/nutricion.tsx`, `docs/bda/*`, `scripts/smoke-test.*`.
+**Archivos principales.** `src/services/api/client.ts`, `src/lib/features.ts`, `src/features/*/types.ts`, `src/mocks/*`, `src/app/(app)/(tabs)/*`, `src/app/(app)/familia/*`, `src/app/(app)/organizacion.tsx`, `src/app/(app)/nutricion.tsx`, `scripts/smoke-test.*`.
 
 ---
 
@@ -161,9 +158,7 @@ El equipo del Banco envió 6 posts con la guía de la API para la app de organiz
 **Objetivo.** Destrabar las dos dependencias externas más grandes de la tesis: los agentes de IA (componente central, sin construir) y los módulos del backend que el Banco todavía no habilitó (mermas y retiros).
 
 **Qué se hizo.**
-- `docs/agentes-contrato.md` (versión 1): endpoints `POST /recipes/suggest`, `/chat` y `/nutrition/ask` con pedidos y respuestas de ejemplo, contexto común, autenticación por fases, regla de acciones propuestas (sólo navegan, el usuario confirma), errores, tiempos, cómo probar.
 - `src/services/agents/http.ts`: timeout de 30 s, header `X-Agents-Contract: 1` y validación con zod de las respuestas (una respuesta fuera de contrato muestra un error legible en vez de romper la pantalla).
-- `docs/comunicaciones/2026-10-01-pedido-al-banco.md`: mensaje al Banco con el estado y los pedidos priorizados (mermas y retiros, recetarios, brief GoDubi y contrato de agentes, número de WhatsApp, push nativo y VAPID, CORS para la PWA, módulos a futuro). Versión final ajustada por el equipo antes de enviar.
 - Hito: el usuario corrió `npm run smoke:samples`; las respuestas reales (login, me, capabilities, organización, estadísticas, familias, demografía, avisos) coinciden con los tipos de la app (sólo sobran `created_at`/`updated_at`, que no se usan).
 
 **Decisiones.** D-10 (autenticación de agentes en dos fases).
@@ -172,7 +167,7 @@ El equipo del Banco envió 6 posts con la guía de la API para la app de organiz
 
 **Pendientes.** Enviar el mensaje al Banco (completar el resultado del smoke test). Definir quién construye los agentes. Prueba de la app con la API real y en celular.
 
-**Archivos principales.** `docs/agentes-contrato.md`, `docs/comunicaciones/2026-10-01-pedido-al-banco.md`, `src/services/agents/http.ts`, `docs/decisiones.md`.
+**Archivos principales.** `src/services/agents/http.ts`.
 
 ---
 
@@ -189,18 +184,13 @@ Se confirma que los agentes se construirán en **GoDubi**. El equipo aportó la 
 
 **Objetivo.** Evaluar qué ofrece GoDubi para construir los agentes y cómo se conecta con la app.
 
-**Qué se hizo.**
-- `docs/godubi/01-api-ai-workers.md`: documentación de la API de AI Workers (autenticación, capabilities, persona, instrucciones, tareas, archivos con procesamiento, knowledge base, memoria, external API calls, multi-agente, eventos, MCP helpers, catálogo).
-- `docs/godubi/analisis.md`: qué sirve (persona, instrucciones, knowledge base para el recetario, procesamiento de los recetarios del Banco, external_api_call hacia Mermab, multi-agente, revisión humana), qué no (reuniones, media, workspace, conectores ajenos), arquitectura con gateway y dudas abiertas.
-- `docs/agentes-contrato.md`: nota de que con GoDubi la URL de agentes apunta al gateway.
+**Qué se hizo.** Se documentó la API de AI Workers de GoDubi y se analizó qué sirve para los agentes del proyecto.
 
 **Decisiones.** Ninguna nueva cerrada; la arquitectura con gateway queda como hipótesis hasta conocer el resto de la documentación.
 
 **Verificación.** No aplica (documentación).
 
 **Pendientes.** Recibir el resto de la documentación de GoDubi (canal de entrada, WhatsApp, MCP) y cerrar la arquitectura.
-
-**Archivos principales.** `docs/godubi/01-api-ai-workers.md`, `docs/godubi/analisis.md`, `docs/agentes-contrato.md`.
 
 ---
 
@@ -217,17 +207,13 @@ El equipo aportó la documentación del servidor MCP de GoDubi (`https://mcp.god
 
 **Objetivo.** Definir cómo se construyen y prueban los agentes en GoDubi y cómo se conectan con la app y con Mermab.
 
-**Qué se hizo.**
-- `docs/godubi/02-mcp.md`: conexión (OAuth / API Key / Builder), tools, conectores (incluido Mermab), facturación, confirmación de acciones destructivas, lectura de archivos, recursos, persona, instrucciones, seguridad.
-- `docs/godubi/analisis.md` actualizado: hallazgos, qué sirve, arquitectura (app → gateway → workers Recetas/Nutrición/Operación → conector Mermab), plan para trabajar los agentes desde Claude Code y dudas abiertas.
+**Qué se hizo.** Se documentó el servidor MCP de GoDubi y se armó el plan para trabajar los agentes desde Claude Code.
 
 **Decisiones.** Ninguna cerrada: la conexión de Claude Code a GoDubi requiere que el equipo cree el worker y autorice por OAuth.
 
 **Verificación.** No aplica (documentación).
 
 **Pendientes.** Crear en GoDubi la orden "Portal Comedores" y el worker Recetas; conectar Claude Code por OAuth; resolver canal de entrada, WhatsApp, conector Mermab y créditos.
-
-**Archivos principales.** `docs/godubi/02-mcp.md`, `docs/godubi/analisis.md`.
 
 ---
 
@@ -260,17 +246,13 @@ El equipo aportó la documentación del servidor MCP de GoDubi (`https://mcp.god
 
 **Objetivo.** Pedir al Banco, en un solo mensaje, todo lo que el proyecto necesita de su lado (backend, WhatsApp, agentes/GoDubi, contenidos y validación) según la propuesta de tesis.
 
-**Qué se hizo.**
-- `docs/comunicaciones/2026-10-02-pedido-integral-al-banco.md`: 22 pedidos agrupados (backend, WhatsApp, agentes y GoDubi, contenidos, validación y avisos) con prioridades. Reemplaza al borrador del 1/10, que no se envió.
-- `docs/api-gaps.md` G-14: propuestas de contrato para pedidos, alta/edición de familias, muro de necesidades, stock interno (organización → familia) y cursos.
+**Qué se hizo.** Se redactó el pedido integral al Banco (22 pedidos priorizados) y propuestas de contrato para pedidos, alta de familias, muro de necesidades, stock interno y cursos.
 
 **Decisiones.** Ninguna cerrada; el mensaje plantea al Banco la alternativa de backend propio liviano para muro, stock y cursos, y Telegram como canal alternativo a WhatsApp.
 
 **Verificación.** No aplica (documentación).
 
 **Pendientes.** Completar el resultado del smoke test y enviar el mensaje; registrar la respuesta como hito.
-
-**Archivos principales.** `docs/comunicaciones/2026-10-02-pedido-integral-al-banco.md`, `docs/api-gaps.md`.
 
 ---
 
@@ -311,14 +293,14 @@ El referente del Banco, Santiago Helguera, es también el dueño de GoDubi y ofr
 
 **Pendientes.** Crear el worker en GoDubi; cargar el conocimiento; correr los casos de prueba; validar las pautas con una nutricionista del Banco; contrato v2 y gateway.
 
-**Archivos principales.** `docs/agentes/nutricion/*`, `scripts/exportar-conocimiento-agente.ts`, `docs/decisiones.md`.
+**Archivos principales.** `docs/agentes/nutricion/*`, `scripts/exportar-conocimiento-agente.ts`.
 
 ---
 
 ## Hito · El Banco publica la API completa en GoDubi
 - **Fecha:** 2026-10-07 · **Sin commit propio** (se registra en el commit de la comunicación con el Banco)
 
-El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14) … (14/14)" (más de 75 endpoints con llamadas y respuestas reales) y un mapa de todo lo que la app puede hacer, con un orden sugerido: sesión y avisos, familias, pedidos, **interacciones**, lo recibido y nutrición, contactos y documentación, y mermas al final. En la reunión de sincronización del mismo día se acordó priorizar los CRUD tradicionales y dejar la capa de IA para el final. Esos posts pasan a ser la fuente de verdad vigente del backend; cada módulo que se implementa copia su post en `docs/bda/`.
+El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14) … (14/14)" (más de 75 endpoints con llamadas y respuestas reales) y un mapa de todo lo que la app puede hacer, con un orden sugerido: sesión y avisos, familias, pedidos **interacciones**, lo recibido y nutrición, contactos y documentación, y mermas al final. En la reunión de sincronización del mismo día se acordó priorizar los CRUD tradicionales y dejar la capa de IA para el final. Esos posts pasan a ser la fuente de verdad vigente del backend.
 
 ---
 
@@ -376,7 +358,7 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
 - **Listado:** filtro "Incluir las del Banco" (`source=all`).
 - **Mocks:** una familia suspendida y una de programa para probar los bloqueos; tipos de familia iguales a los reales; filtro por `source`.
 - **Smoke test:** `npm run smoke -- --familias` prueba la escritura de punta a punta y siempre borra la familia de prueba al final.
-- **Documentación:** `docs/api-gaps.md` G-15 con dudas para el Banco (cómo borrar un dato si `null` se ignora, cambio de tipo, referente del hogar, miembros inactivos) y `docs/mapa-pantallas.md` actualizado.
+- **Documentación:** G-15 con dudas para el Banco (cómo borrar un dato si `null` se ignora, cambio de tipo, referente del hogar, miembros inactivos) y `docs/mapa-pantallas.md` actualizado.
 
 **Decisiones.** D-12 (sigue vigente).
 
@@ -427,7 +409,6 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
   - el `DELETE` borra la familia con sus miembros.
 - Se quitó el aviso incorrecto de "Editar familia" y se ajustaron los textos de inactivar y reactivar para que digan sólo lo comprobado.
 - Los mocks reproducen el borrado con `null` y el referente único.
-- `docs/api-gaps.md` G-15 reescrito con los resultados.
 
 **Problemas.** P-14 (la documentación de la API contradice al servidor en el borrado con `null`).
 
@@ -461,7 +442,7 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
 **Objetivo.** Implementar el punto 4 del mapa de la API que publicó el Banco en GoDubi: el canal por el que la organización le cuenta al Banco un **suceso** ("se cortó la luz"), le hace una **solicitud** de algo que no está en el catálogo ("necesitamos leche"), una **consulta** o un **reclamo**, y ve si el Banco ya lo atendió.
 
 **Qué se hizo.**
-- Se leyó la orden 1149 de GoDubi (briefing, tablero, posts 8/14 de interacciones, mapa general y resumen de la reunión del 07/10) y se copió el post 8/14 a `docs/bda/08-interacciones.md`.
+- Se leyó la orden 1149 de GoDubi (briefing, tablero, posts 8/14 de interacciones, mapa general y resumen de la reunión del 07/10).
 - Datos: `src/features/interacciones/` (tipos y hooks de React Query), `orgApi.interactions / interaction / interactionsSummary / createInteraction`, query keys, etiquetas y estados (`pendiente` en amarillo con reloj, `atendida` en verde con tilde; nunca sólo color).
 - Pantallas, con los componentes y la paleta de la app (verde institucional, tarjetas, badges, `SegmentedControl`, `Chip`, `Stepper`):
   - `/banco`: accesos por tipo ("¿Qué querés contarle al Banco?"), lista paginada con filtro por estado (con contador de pendientes) y por tipo (con totales), y los cuatro estados (carga, vacío, error, datos).
@@ -481,10 +462,10 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
 
 **Pendientes.**
 - Probar con el usuario real del tenant de pruebas (títulos con el prefijo `[PRUEBA TESIS]`).
-- Preguntas al Banco en `docs/api-gaps.md` G-16 (texto de respuesta, aviso al atender, adjuntos).
+- Preguntas al Banco en G-16 (texto de respuesta, aviso al atender, adjuntos).
 - Si el Banco avisa cuando atiende, abrir el detalle desde la bandeja de notificaciones.
 
-**Archivos principales.** `src/app/(app)/banco/*`, `src/features/interacciones/*`, `src/components/interacciones/InteractionCard.tsx`, `src/services/api/endpoints/org.ts`, `src/mocks/*`, `docs/bda/08-interacciones.md`, `docs/decisiones.md`, `docs/api-gaps.md`.
+**Archivos principales.** `src/app/(app)/banco/*`, `src/features/interacciones/*`, `src/components/interacciones/InteractionCard.tsx`, `src/services/api/endpoints/org.ts`, `src/mocks/*`.
 
 ---
 
@@ -501,7 +482,6 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
 - Sección en el Inicio, entrada en Más y apertura del pedido desde el aviso `pedido_actualizado`.
 - Capa de datos: tipos, `orgApi` (catálogo, cupo, pedidos, alta con `warnings`, cancelar, remito), hooks de React Query y carrito en zustand. El cliente lee `error_code`.
 - Módulo `pedidos` activo con la API real (verificado con GET contra el servidor). Mocks con las reglas del Banco.
-- Copia de la especificación en `docs/bda/09-10-pedidos-mercaderia.md`.
 
 **Decisiones.** D-14 (módulo activo con la API real, nombre "Mercadería") y D-15 (flujo en dos pasos, fecha con chips, reglas en el cliente). Al integrar con `main` se renumeraron (en la rama eran D-12/D-13, que `main` ya usaba) y el módulo se sumó a `enabledInBackend` junto con `familiasAlta`.
 
@@ -519,9 +499,9 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
 **Pendientes.**
 - Probar alta y cancelación con el usuario real (nota `[PRUEBA TESIS]`) y recorrer las pantallas en un celular.
 - "Lo recibido" y el panel nutricional (post 11).
-- Observaciones para el Banco en `docs/api-gaps.md` G-17.
+- Observaciones para el Banco en G-17.
 
-**Archivos principales.** `docs/api-gaps.md`, `docs/bda/09-10-pedidos-mercaderia.md`, `docs/bda/README.md`, `docs/decisiones.md`, `docs/tesis/README.md`, `docs/tesis/modulo-pedidos-mercaderia.md`, `src/app/(app)/(tabs)/_layout.tsx`, `src/app/(app)/(tabs)/index.tsx`, `src/app/(app)/(tabs)/mas.tsx`, `src/app/(app)/(tabs)/mercaderia.tsx`, `src/app/(app)/_layout.tsx`, `src/app/(app)/notificaciones.tsx`, `src/app/(app)/pedido/[id].tsx`, `src/app/(app)/pedido/confirmar.tsx`, `src/app/(app)/pedido/nuevo.tsx`, `src/components/pedidos/CatalogItem.tsx`, `src/components/pedidos/DistributionCard.tsx`, `src/components/pedidos/QuotaCard.tsx`, `src/features/notificaciones/types.ts`, `src/features/pedidos/cart.ts`, `src/features/pedidos/hooks.ts`, `src/features/pedidos/types.ts`, `src/features/query-keys.ts`, `src/lib/features.ts`, `src/lib/labels.ts`
+**Archivos principales.** `docs/tesis/README.md`, `docs/tesis/modulo-pedidos-mercaderia.md`, `src/app/(app)/(tabs)/_layout.tsx`, `src/app/(app)/(tabs)/index.tsx`, `src/app/(app)/(tabs)/mas.tsx`, `src/app/(app)/(tabs)/mercaderia.tsx`, `src/app/(app)/_layout.tsx`, `src/app/(app)/notificaciones.tsx`, `src/app/(app)/pedido/[id].tsx`, `src/app/(app)/pedido/confirmar.tsx`, `src/app/(app)/pedido/nuevo.tsx`, `src/components/pedidos/CatalogItem.tsx`, `src/components/pedidos/DistributionCard.tsx`, `src/components/pedidos/QuotaCard.tsx`, `src/features/notificaciones/types.ts`, `src/features/pedidos/cart.ts`, `src/features/pedidos/hooks.ts`, `src/features/pedidos/types.ts`, `src/features/query-keys.ts`, `src/lib/features.ts`, `src/lib/labels.ts`
 
 ---
 
@@ -538,7 +518,6 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
 - **Pedir autorización al Banco:** abre `/banco/nueva` con tipo `solicitud`, asunto y detalle (nombre y DNI) ya completos; `/banco/nueva` acepta `titulo` y `notas`.
 - Errores: DNI repetido (422 en el campo), `CONTACT_IDENTITY_LOCKED` (409: vuelve nombre y DNI a lo guardado), `CONTACT_NOT_FOUND` (vuelve a la lista actualizada), `CONTACT_DECLARED_FOR_PICKUP` (mensaje en la ficha).
 - Módulo `contactos` en `enabledInBackend`; rutas protegidas con `Stack.Protected`. Mocks de `/org/contacts` con las mismas reglas y errores.
-- Copia de la especificación en `docs/bda/04-contactos.md`.
 
 **Decisiones.** D-16 (migración a `/org/contacts`, módulo activo, pantallas propias, identidad bloqueada) y D-17 (pedir autorización reutilizando `/banco/nueva`).
 
@@ -553,9 +532,9 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
 
 **Pendientes.**
 - Probar en celular (Expo Go).
-- Preguntas al Banco en `docs/api-gaps.md` G-18 (aviso cuando autoriza).
+- Preguntas al Banco en G-18 (aviso cuando autoriza).
 
-**Archivos principales.** `src/app/(app)/contactos/*`, `src/components/contactos/*`, `src/features/contactos/*`, `src/app/(app)/organizacion.tsx`, `src/app/(app)/banco/nueva.tsx`, `src/app/(app)/_layout.tsx`, `src/lib/format.ts`, `src/services/api/endpoints/org.ts`, `src/services/api/endpoints/pickup.ts`, `src/features/asignaciones/*`, `src/features/query-keys.ts`, `src/lib/features.ts`, `src/mocks/*`, `docs/bda/04-contactos.md`, `docs/decisiones.md`, `docs/api-gaps.md`, `docs/tesis/*`.
+**Archivos principales.** `src/app/(app)/contactos/*`, `src/components/contactos/*`, `src/features/contactos/*`, `src/app/(app)/organizacion.tsx`, `src/app/(app)/banco/nueva.tsx`, `src/app/(app)/_layout.tsx`, `src/lib/format.ts`, `src/services/api/endpoints/org.ts`, `src/services/api/endpoints/pickup.ts`, `src/features/asignaciones/*`, `src/features/query-keys.ts`, `src/lib/features.ts`, `src/mocks/*`, `docs/tesis/*`.
 
 ---
 
@@ -566,7 +545,7 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
 **Objetivo.** Construir el "panel nutricional" de la propuesta de tesis con lo que el Banco ya tiene en el backend: que la organización vea todo lo que recibió en un período y cuánto cubre eso de lo que necesitan sus familias, por grupo de alimentos. Es el punto 3 del mapa de la API que publicó el Banco en GoDubi y el paso 5 del orden que sugirió. El equipo se repartió lo que falta en tres pilares, uno por rama: 1) lo recibido y panel nutricional, 2) perfil y ficha de la organización, 3) contactos.
 
 **Qué se hizo.**
-- Se releyó la orden 1149 de GoDubi (mapa "Todo lo que la app puede hacer", posts 1 a 14 y resumen de la reunión del 07/10) y se copió el post 11/14 a `docs/bda/11-recibido-nutricion.md`.
+- Se releyó la orden 1149 de GoDubi (mapa "Todo lo que la app puede hacer", posts 1 a 14 y resumen de la reunión del 07/10).
 - Datos: tipos con las formas reales (`src/features/recibido/`), `orgApi.received` y `orgApi.nutrition`, hooks de React Query, query keys y períodos/meses.
 - **Lo recibido** (`/recibido`):
   - chips de período: último mes, 3 meses, 6 meses y último año;
@@ -605,11 +584,11 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
 **Pendientes.**
 - GET contra el servidor con el usuario de prueba para confirmar las formas.
 - Validar los umbrales de cobertura con el área social.
-- Preguntas al Banco en `docs/api-gaps.md` G-19.
+- Preguntas al Banco en G-19.
 - Probar en un celular.
 - Integrar la rama a `main` con merge commit.
 
-**Archivos principales.** `docs/bda/11-recibido-nutricion.md`, `docs/tesis/modulo-recibido-nutricion.md`, `docs/decisiones.md`, `docs/tesis/problemas-y-soluciones.md`, `docs/api-gaps.md`, `docs/tesis/estado-actual.md`, `src/app/(app)/recibido.tsx`, `src/app/(app)/nutricion.tsx`, `src/app/(app)/(tabs)/index.tsx`, `src/app/(app)/(tabs)/mercaderia.tsx`, `src/app/(app)/(tabs)/mas.tsx`, `src/app/(app)/_layout.tsx`, `src/components/recibido/*`, `src/components/nutricion/CoverageBars.tsx`, `src/components/nutricion/MonthNavigator.tsx`, `src/features/recibido/*`, `src/services/api/endpoints/org.ts`, `src/lib/features.ts`, `src/lib/labels.ts`, `src/mocks/*`
+**Archivos principales.** `docs/tesis/modulo-recibido-nutricion.md`, `docs/tesis/problemas-y-soluciones.md`, `docs/tesis/estado-actual.md`, `src/app/(app)/recibido.tsx`, `src/app/(app)/nutricion.tsx`, `src/app/(app)/(tabs)/index.tsx`, `src/app/(app)/(tabs)/mercaderia.tsx`, `src/app/(app)/(tabs)/mas.tsx`, `src/app/(app)/_layout.tsx`, `src/components/recibido/*`, `src/components/nutricion/CoverageBars.tsx`, `src/components/nutricion/MonthNavigator.tsx`, `src/features/recibido/*`, `src/services/api/endpoints/org.ts`, `src/lib/features.ts`, `src/lib/labels.ts`, `src/mocks/*`
 
 ---
 
@@ -637,7 +616,7 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
 
 **Pendientes.** Respuesta del Banco sobre `reconciliation_pending`. Validar los umbrales de cobertura con el área social. Probar en un celular.
 
-**Archivos principales.** `scripts/smoke-test.ts`, `src/features/recibido/types.ts`, `docs/api-gaps.md`, `docs/decisiones.md`
+**Archivos principales.** `scripts/smoke-test.ts`, `src/features/recibido/types.ts`
 
 ---
 
@@ -652,14 +631,14 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
   - D-16, D-17 y D-18 pasaron a D-18, D-19 y D-20;
   - P-18 y P-19 pasaron a P-20 y P-21;
   - G-18 pasó a G-19.
-- Los cambios alcanzan a decisiones, problemas, api-gaps, estado actual, el documento del módulo, las entradas 6cfd9ce y 61d675b de esta bitácora y dos comentarios de código (`features.ts`, `recibido/types.ts`). En la rama esos números eran todos de este pilar, así que el reemplazo fue seguro.
+- Los cambios alcanzan a decisiones, problemas, faltantes del backend, estado actual, el documento del módulo, las entradas 6cfd9ce y 61d675b de esta bitácora y dos comentarios de código (`features.ts`, `recibido/types.ts`). En la rama esos números eran todos de este pilar, así que el reemplazo fue seguro.
 - El documento del módulo suma la verificación contra la API real y saca ese punto de los pendientes.
 - **Merge 5c0c403** (`recibido-nutricion` → `main`, con merge commit):
-  - Conflictos en `docs/decisiones.md`, `docs/tesis/problemas-y-soluciones.md`, `docs/api-gaps.md` y esta bitácora: las dos ramas habían agregado al final. Se conservaron los dos lados, primero lo de Contacto y después lo de este pilar.
+  - Conflictos en las decisiones, `docs/tesis/problemas-y-soluciones.md`, los faltantes del backend y esta bitácora: las dos ramas habían agregado al final. Se conservaron los dos lados, primero lo de Contacto y después lo de este pilar.
   - En `src/lib/features.ts` quedan prendidos `contactos` y `recibido` con la API real.
   - `estado-actual.md` marca "Lo recibido" y la cobertura nutricional como verificados con la API real.
 
-**Problemas y soluciones.** Mientras el merge tenía marcas de conflicto, el servidor de desarrollo seguía levantado y Metro mostró errores de compilación. Al resolver los conflictos desaparecieron; no tienen que ver con el código final. La regla de reservar rangos por rama no se respetó en las dos ramas, así que para la próxima conviene anotar en `docs/decisiones.md` el próximo número libre antes de empezar.
+**Problemas y soluciones.** Mientras el merge tenía marcas de conflicto, el servidor de desarrollo seguía levantado y Metro mostró errores de compilación. Al resolver los conflictos desaparecieron; no tienen que ver con el código final. La regla de reservar rangos por rama no se respetó en las dos ramas, así que para la próxima conviene anotar el próximo número libre antes de empezar.
 
 **Verificación (sobre el código combinado).**
 - `npx tsc --noEmit` y `npx expo lint`: sin errores ni advertencias.
@@ -667,7 +646,7 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
 
 **Pendientes.** Push de `main` al remoto.
 
-**Archivos principales.** `docs/decisiones.md`, `docs/tesis/problemas-y-soluciones.md`, `docs/api-gaps.md`, `docs/tesis/estado-actual.md`, `docs/tesis/modulo-recibido-nutricion.md`, `docs/tesis/bitacora.md`, `src/lib/features.ts`, `src/features/recibido/types.ts`
+**Archivos principales.** `docs/tesis/problemas-y-soluciones.md`, `docs/tesis/estado-actual.md`, `docs/tesis/modulo-recibido-nutricion.md`, `docs/tesis/bitacora.md`, `src/lib/features.ts`, `src/features/recibido/types.ts`
 
 ---
 
@@ -683,7 +662,6 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
 - Capa de datos: tipos nuevos, `orgApi` (perfil, logística, ficha social, documentos, requisitos), hooks y lógica de formularios aparte (`src/features/org/form.ts`), que manda sólo los campos que cambiaron.
 - `api.raw` y la descarga nativa conservan el `error_code` (para `DOCUMENT_NOT_FOUND`).
 - Mocks con las reglas del post; módulo `documentacion` activo con la API real.
-- Copia del post en `docs/bda/03-perfil-organizacion.md`.
 
 **Decisiones.** D-21 (endpoints `/org/*`, carta compromiso por fecha, edición en hojas, reglas en el cliente, descargas con `error_code`). Al integrar con `main` se renumeró de D-16/G-18 a D-21/G-20, que ya usaban `Contacto` y `recibido-nutricion`.
 
@@ -704,7 +682,7 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
 - Avisar al Banco del documento sin archivo y del resto de G-20.
 - Probar la edición real de perfil y logística con cambios (no sólo reenviando los mismos valores) y recorrer las pantallas en un celular.
 
-**Archivos principales.** `docs/api-gaps.md`, `docs/bda/03-perfil-organizacion.md`, `docs/bda/README.md`, `docs/decisiones.md`, `src/app/(app)/documentacion.tsx`, `src/app/(app)/organizacion.tsx`, `src/components/organizacion/LogisticsSheet.tsx`, `src/components/organizacion/ProfileSheet.tsx`, `src/features/documentacion/hooks.ts`, `src/features/org/form.ts`, `src/features/org/hooks.ts`, `src/features/org/types.ts`, `src/features/query-keys.ts`, `src/lib/features.ts`, `src/lib/labels.ts`, `src/mocks/data.ts`, `src/mocks/handler.ts`, `src/services/api/client.ts`, `src/services/api/endpoints/org.ts`, `src/services/api/endpoints/organizations.ts`, `src/services/download.ts`
+**Archivos principales.** `src/app/(app)/documentacion.tsx`, `src/app/(app)/organizacion.tsx`, `src/components/organizacion/LogisticsSheet.tsx`, `src/components/organizacion/ProfileSheet.tsx`, `src/features/documentacion/hooks.ts`, `src/features/org/form.ts`, `src/features/org/hooks.ts`, `src/features/org/types.ts`, `src/features/query-keys.ts`, `src/lib/features.ts`, `src/lib/labels.ts`, `src/mocks/data.ts`, `src/mocks/handler.ts`, `src/services/api/client.ts`, `src/services/api/endpoints/org.ts`, `src/services/api/endpoints/organizations.ts`, `src/services/download.ts`
 
 ---
 
@@ -773,7 +751,7 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
 - En web, `react-native-safe-area-context` ya no da los márgenes del notch (Expo Router 58): en la PWA instalada en un iPhone podrían faltar márgenes arriba y abajo; si pasa, usar `env(safe-area-inset-*)`.
 - `npm audit` informa 8 vulnerabilidades (5 bajas, 3 altas) en dependencias de desarrollo/transitivas; no se revisaron.
 
-**Archivos principales.** `package.json`, `package-lock.json`, `src/app/_layout.tsx`, `src/components/ui/Button.tsx`, `src/components/ui/Input.tsx`, `src/components/ui/Query.tsx`, `src/app/(auth)/login.tsx`, `src/app/(app)/pedido/nuevo.tsx`, `docs/decisiones.md`, `docs/tesis/problemas-y-soluciones.md`, `docs/tesis/arquitectura.md`, `README.md`
+**Archivos principales.** `package.json`, `package-lock.json`, `src/app/_layout.tsx`, `src/components/ui/Button.tsx`, `src/components/ui/Input.tsx`, `src/components/ui/Query.tsx`, `src/app/(auth)/login.tsx`, `src/app/(app)/pedido/nuevo.tsx`, `docs/tesis/problemas-y-soluciones.md`, `docs/tesis/arquitectura.md`, `README.md`
 
 ---
 
@@ -954,7 +932,7 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
 
 **Pendientes.** Generar un *development build* y probar con voz real en Android y en iOS (ruido de cocina, acentos, nombres propios). Si GoDubi acepta audio como adjunto, evaluar sumarlo.
 
-**Archivos principales.** `src/features/asistente/dictation.ts`, `src/components/asistente/Composer.tsx`, `app.json`, `package.json`, `docs/decisiones.md`, `docs/tesis/problemas-y-soluciones.md`, `docs/asistente/README.md`, `docs/tesis/arquitectura.md`
+**Archivos principales.** `src/features/asistente/dictation.ts`, `src/components/asistente/Composer.tsx`, `app.json`, `package.json`, `docs/tesis/problemas-y-soluciones.md`, `docs/asistente/README.md`, `docs/tesis/arquitectura.md`
 
 ---
 
@@ -985,7 +963,7 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
 - Probar en el celular con Expo Go SDK 58. El dictado por voz no aparece en Expo Go (`expo-speech-recognition` es nativo): para probarlo hace falta un development build.
 - Los capítulos y el documento de la tesis pueden necesitar sumar D-21 a D-25 a la tabla de decisiones del anexo.
 
-**Archivos principales.** `package.json`, `package-lock.json`, `app.json`, `src/components/ui/Button.tsx`, `src/app/(auth)/login.tsx`, `docs/decisiones.md`, `docs/tesis/problemas-y-soluciones.md`, `docs/tesis/bitacora.md`, `docs/tesis/capitulos/02-marco-teorico.md`, `docs/tesis/capitulos/09-referencias.md`
+**Archivos principales.** `package.json`, `package-lock.json`, `app.json`, `src/components/ui/Button.tsx`, `src/app/(auth)/login.tsx`, `docs/tesis/problemas-y-soluciones.md`, `docs/tesis/bitacora.md`, `docs/tesis/capitulos/02-marco-teorico.md`, `docs/tesis/capitulos/09-referencias.md`
 
 ---
 
@@ -1016,7 +994,7 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
 - La web publicada (`expo export`) no tiene el proxy: hace falta uno en el hosting o que GoDubi habilite CORS (P-31).
 - Probar en el celular con Expo Go: ahí va directo a la API, sin proxy.
 
-**Archivos principales.** `scripts/assistant-proxy.js`, `metro.config.js`, `src/services/assistant/index.ts`, `src/services/assistant/client.ts`, `src/lib/env.ts`, `src/features/asistente/attachments.ts`, `src/app/(app)/asistente.tsx`, `.env.example`, `docs/decisiones.md`, `docs/tesis/problemas-y-soluciones.md`, `docs/asistente/README.md`, `docs/tesis/arquitectura.md`
+**Archivos principales.** `scripts/assistant-proxy.js`, `metro.config.js`, `src/services/assistant/index.ts`, `src/services/assistant/client.ts`, `src/lib/env.ts`, `src/features/asistente/attachments.ts`, `src/app/(app)/asistente.tsx`, `.env.example`, `docs/tesis/problemas-y-soluciones.md`, `docs/asistente/README.md`, `docs/tesis/arquitectura.md`
 
 ---
 
@@ -1045,7 +1023,7 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
 - Probar en el celular (Expo Go): animaciones con el driver nativo y el avatar en pantallas chicas.
 - Ícono de la app y favicon con el isotipo (hoy siguen los de la plantilla): hace falta exportar el SVG a PNG en los tamaños que pide Expo.
 
-**Archivos principales.** `src/app/(app)/asistente.tsx`, `src/components/asistente/ChatBubbles.tsx`, `src/components/asistente/Composer.tsx`, `src/components/asistente/MermabAvatar.tsx`, `src/components/asistente/motion.tsx`, `src/components/brand/BrandMark.tsx`, `src/components/ui/Layout.tsx`, `src/app/(auth)/login.tsx`, `src/app/(app)/(tabs)/index.tsx`, `docs/decisiones.md`, `docs/tesis/problemas-y-soluciones.md`
+**Archivos principales.** `src/app/(app)/asistente.tsx`, `src/components/asistente/ChatBubbles.tsx`, `src/components/asistente/Composer.tsx`, `src/components/asistente/MermabAvatar.tsx`, `src/components/asistente/motion.tsx`, `src/components/brand/BrandMark.tsx`, `src/components/ui/Layout.tsx`, `src/app/(auth)/login.tsx`, `src/app/(app)/(tabs)/index.tsx`, `docs/tesis/problemas-y-soluciones.md`
 
 ---
 
@@ -1096,7 +1074,7 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
 - Pedir al Banco `POST /org/documents` (G-21), y a GoDubi varias conversaciones por sesión y una identidad estable (G-22).
 - Pedir al Banco más productos en el catálogo de prueba (mensaje redactado, sin publicar).
 
-**Archivos principales.** `src/components/asistente/AgentFab.tsx`, `src/components/asistente/ChatHistory.tsx`, `src/features/asistente/history.ts`, `src/features/asistente/hooks.ts`, `src/services/assistant/client.ts`, `src/services/assistant/filePart.ts`, `src/services/assistant/filePart.web.ts`, `src/components/asistente/Composer.tsx`, `src/app/(app)/_layout.tsx`, `src/app/(app)/asistente.tsx`, `src/app/(app)/documentacion.tsx`, `src/app/(app)/(tabs)/_layout.tsx`, `src/app/(app)/(tabs)/index.tsx`, `src/app/(app)/(tabs)/mas.tsx`, `src/components/ui/Layout.tsx`, `src/components/ui/Query.tsx`, `src/features/auth/store.ts`, `docs/api-gaps.md`, `docs/decisiones.md`, `docs/tesis/problemas-y-soluciones.md`
+**Archivos principales.** `src/components/asistente/AgentFab.tsx`, `src/components/asistente/ChatHistory.tsx`, `src/features/asistente/history.ts`, `src/features/asistente/hooks.ts`, `src/services/assistant/client.ts`, `src/services/assistant/filePart.ts`, `src/services/assistant/filePart.web.ts`, `src/components/asistente/Composer.tsx`, `src/app/(app)/_layout.tsx`, `src/app/(app)/asistente.tsx`, `src/app/(app)/documentacion.tsx`, `src/app/(app)/(tabs)/_layout.tsx`, `src/app/(app)/(tabs)/index.tsx`, `src/app/(app)/(tabs)/mas.tsx`, `src/components/ui/Layout.tsx`, `src/components/ui/Query.tsx`, `src/features/auth/store.ts`, `docs/tesis/problemas-y-soluciones.md`
 
 ---
 
@@ -1112,7 +1090,7 @@ El Banco publicó en la orden 1149 de GoDubi la serie "API organizaciones (1/14)
 
 **Problemas y soluciones.** Ninguno.
 
-**Verificación.** Datos tomados de `docs/bda/` (guía 1/6, cliente 4/6–5/6, sesión), de `src/services/api/schema.d.ts` (388 rutas; 188 ejemplos "architecto", propios de Scribe), de `docs/api-gaps.md` (G-01 a G-22) y de la bitácora (posts del 1/10 y 5/10, serie del 7/10, prueba de humo 25/25).
+**Verificación.** Datos tomados de la guía del Banco (guía 1/6, cliente 4/6–5/6, sesión), de `src/services/api/schema.d.ts` (388 rutas; 188 ejemplos "architecto", propios de Scribe), de los faltantes G-01 a G-22 y de la bitácora (posts del 1/10 y 5/10, serie del 7/10, prueba de humo 25/25).
 
 **Pendientes.**
 - Confirmar con el Banco la tecnología (Laravel, base de datos, hosting): queda marcado con un comentario PENDIENTE.

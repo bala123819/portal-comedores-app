@@ -20,7 +20,7 @@ const id = (v: string) => encodeURIComponent(v);
 const guard = (...ids: string[]) =>
   ids.every(isUuid) ? null : Promise.reject(new ApiError({ kind: 'not_found', status: 404 }));
 
-/** Familias y miembros de la organización (`/org/families*`, posts 5–7 de la API en GoDubi). */
+/** Familias y miembros de la organización (`/org/families*`). */
 export const familiasApi = {
   list: (page: number, perPage: number, f: FamiliesFilter = {}) =>
     api.getPage<Family>('/org/families', {

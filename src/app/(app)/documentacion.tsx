@@ -123,7 +123,7 @@ export default function DocumentacionScreen() {
     }
   };
 
-  // La API de organizaciones no permite subir documentos (POST /org/documents → 405, G-21). Mientras
+  // La API de organizaciones no permite subir documentos (POST /org/documents → 405). Mientras
   // tanto, desde una hoja en esta misma pantalla se le avisa al Banco (solicitud) con un toque.
   const [presenting, setPresenting] = useState<string | null>(null);
   const [notified, setNotified] = useState<Set<string>>(() => new Set());

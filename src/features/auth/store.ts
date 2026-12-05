@@ -10,7 +10,7 @@ import type { Organization } from '@/features/org/types';
 import { extractToken, meSchema, type Me } from './types';
 
 /**
- * El token dura 24 h (docs/bda 2/6). Se rota con POST /auth/refresh al abrir la app si tiene
+ * El token dura 24 h. Se rota con POST /auth/refresh al abrir la app si tiene
  * más de 12 h; el anterior deja de servir en el acto, por eso se guarda el nuevo antes de seguir.
  */
 const REFRESH_AFTER_MS = 12 * 60 * 60 * 1000;

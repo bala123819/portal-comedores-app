@@ -70,7 +70,7 @@ function transition(id: string, from: string[], to: string, extra: Record<string
   return ok(a);
 }
 
-// ─── Sistema / auth (formas de docs/bda/02) ─────────────────────────────────
+// ─── Sistema / auth ─────────────────────────────────
 on('GET', '/health', () => json(200, { status: 'ok', timestamp: now(), version: '4.0.0 (mock)' }));
 on('GET', '/capabilities', () =>
   ok({ modules: ['org_portal', 'notifications'], permissions: db.me.permissions, rate_limits: { general: 60, auth: 10 } }),
@@ -117,7 +117,7 @@ on('PUT', '/auth/password', (_, o) => {
 on('GET', '/org/profile', () =>
   ok({ organization: db.organization, user: { id: db.me.id, full_name: db.me.full_name, email: db.me.email } }),
 );
-// PUT /org/profile (post 3/14): sólo campos editables; lo demás → 422 FIELD_NOT_EDITABLE
+// PUT /org/profile: sólo campos editables; lo demás → 422 FIELD_NOT_EDITABLE
 const EDITABLE_PROFILE_FIELDS = [
   'email',
   'phone',
@@ -168,7 +168,7 @@ on('GET', '/org/logistics', () => ok(db.logistics));
 on('PUT', '/org/logistics', (_, o) => {
   const b = body(o);
   const errors: Record<string, string[]> = {};
-  // El servidor real responde estos 422 en inglés (G-20)
+  // El servidor real responde estos 422 en inglés
   if (b.cold_capacity_m3 != null && !(Number(b.cold_capacity_m3) >= 0))
     errors.cold_capacity_m3 = ['The cold capacity m3 field must be at least 0.'];
   if (b.cold_capacity_type != null && !['camara_frigorifica', 'freezer', 'heladera', 'ninguna'].includes(String(b.cold_capacity_type)))
@@ -212,7 +212,7 @@ on('GET', '/org/social-data', () =>
 on('GET', '/org/documents', () => ok(db.documents));
 on('GET', '/org/documents/:id/download', (p) => {
   const d = db.documents.find((x) => x.id === p.id);
-  // Igual que el servidor hoy (G-20): el documento listado no tiene archivo
+  // Igual que el servidor hoy: el documento listado no tiene archivo
   if (!d || d.is_expired) return failCode(404, 'Documento no encontrado', 'DOCUMENT_NOT_FOUND');
   return new Response('%PDF-1.4\n% documento de prueba\n', { status: 200, headers: { 'Content-Type': 'application/pdf' } });
 });
@@ -401,7 +401,7 @@ on('GET', '/org/families/demographics', () => {
     },
   });
 });
-// ─── Alta y edición de familias (posts 5–7 de la API en GoDubi) ──────────────────────────
+// ─── Alta y edición de familias ──────────────────────────
 const digits = (v: unknown) => String(v ?? '').replace(/\D/g, '');
 const findFamily = (familyId: string) => db.families.find((x) => x.id === familyId);
 /** Otra persona de la organización con el mismo DNI (se compara sólo por los números) */
@@ -450,11 +450,11 @@ const refreshHead = (f: Family) => {
     ? { id: h.id, full_name: h.full_name ?? `${h.first_name} ${h.last_name}`, document_number: h.document_number }
     : null;
 };
-/** Sólo se cambian los campos enviados. Un `null` o `''` borra el dato (así responde el servidor, G-15). */
+/** Sólo se cambian los campos enviados. Un `null` o `''` borra el dato (así responde el servidor). */
 const assignSent = (target: object, b: Record<string, unknown>) => {
   for (const [k, v] of Object.entries(b)) if (v !== undefined) (target as Record<string, unknown>)[k] = v === '' ? null : v;
 };
-/** Un solo referente por familia: al marcar uno nuevo, el servidor desmarca al anterior (G-15). */
+/** Un solo referente por familia: al marcar uno nuevo, el servidor desmarca al anterior. */
 const setHead = (f: Family, headId: string) => {
   for (const x of f.members ?? []) x.is_head_of_household = x.id === headId;
 };
@@ -662,7 +662,7 @@ on('DELETE', '/pickers/:id', (p) => {
   }
   return ok(null);
 });
-// ─── Contactos: /org/contacts (docs/bda/04-contactos.md) ──────────────────
+// ─── Contactos: /org/contacts ──────────────────
 const onlyDigits = (v: unknown) => (typeof v === 'string' && v.trim() ? v.replace(/\D/g, '') : null);
 const DNI_TAKEN = 'Ya hay un contacto de la organización con ese DNI.';
 const contactDniTaken = (dni: string | null, exceptId?: string) =>
@@ -757,7 +757,7 @@ on('GET', '/unified-products/search', (_, o) => {
   );
 });
 
-// ─── Interacciones con el banco (formas de docs/bda/08) ─────────────────
+// ─── Interacciones con el banco ─────────────────
 const INTERACTION_TYPES = ['suceso', 'solicitud', 'consulta', 'reclamo'];
 const INTERACTION_LABELS: Record<string, string> = { suceso: 'Suceso', solicitud: 'Solicitud', consulta: 'Consulta', reclamo: 'Reclamo' };
 on('GET', '/org/interactions', (_, o) => {
@@ -816,7 +816,7 @@ on('POST', '/org/interactions', (_, o) => {
   return json(201, { success: true, message: 'Interacción enviada al banco', data: created });
 });
 
-// ─── Pedidos de mercadería (reglas de docs/bda/09-10-pedidos-mercaderia.md) ─────
+// ─── Pedidos de mercadería ─────
 const WAITING = ['pendiente', 'en_revision'];
 const OPEN = ['pendiente', 'en_revision', 'aprobada', 'programada', 'en_preparacion', 'lista_para_retiro'];
 const businessError = (status: number, message: string, error_code: string) =>
@@ -944,7 +944,7 @@ on('GET', '/org/distributions/:id/receipt', (p) => {
   return new Response(pdf, { status: 200, headers: { 'Content-Type': 'application/pdf' } });
 });
 
-// ─── Lo recibido y panel nutricional (docs/bda/11-recibido-nutricion.md) ─────
+// ─── Lo recibido y panel nutricional ─────
 // Se arman con lo que ya está en los mocks: pedidos entregados y retiros de merma completados.
 interface ReceivedLine {
   name: string;
@@ -968,7 +968,7 @@ const GROUP_BY_CATEGORY: Record<string, string> = {
   'cat-aceites': 'aceites',
   'cat-frutas-verduras': 'frutas_verduras',
 };
-/** Necesidad de cada grupo como parte del cupo mensual (proporciones del ejemplo del post 11) */
+/** Necesidad de cada grupo como parte del cupo mensual (proporciones de referencia) */
 const GROUP_NEEDS = [
   { code: 'cereales', name: 'Cereales', color: null, share: 0.3 },
   { code: 'frutas_verduras', name: 'Frutas verduras', color: null, share: 0.35 },
@@ -1151,7 +1151,7 @@ on('GET', '/org/nutrition', (_, o) => {
   });
 });
 
-// ─── Notificaciones (formas de docs/bda/03: paginación anidada) ──────────
+// ─── Notificaciones (paginación anidada) ──────────
 const unreadCount = () => db.notifications.filter((n) => !n.is_read).length;
 on('GET', '/notifications', (_, o) => {
   let items = db.notifications;

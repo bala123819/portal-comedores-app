@@ -1,7 +1,7 @@
 /**
  * Web Push para la PWA: registra la suscripción del navegador en `POST /notifications/subscribe`
  * (endpoint + keys.p256dh + keys.auth). Requiere la clave pública VAPID del Banco
- * (EXPO_PUBLIC_VAPID_PUBLIC_KEY), que la API todavía no expone (G-06).
+ * (EXPO_PUBLIC_VAPID_PUBLIC_KEY), que la API todavía no expone.
  */
 import { env } from '@/lib/env';
 import { newIdempotencyKey } from './api/idempotency';
@@ -55,7 +55,7 @@ export async function enablePush(): Promise<PushStatus> {
     {
       endpoint: sub.endpoint,
       keys: { p256dh: toBase64Url(sub.getKey('p256dh')), auth: toBase64Url(sub.getKey('auth')) },
-      // El backend acepta desktop | mobile | tablet (docs/bda 5/6)
+      // El backend acepta desktop | mobile | tablet
       device_type: /Mobi|Android|iPhone/.test(navigator.userAgent) ? 'mobile' : /iPad|Tablet/.test(navigator.userAgent) ? 'tablet' : 'desktop',
       browser: navigator.userAgent.includes('Chrome') ? 'chrome' : navigator.userAgent.includes('Firefox') ? 'firefox' : 'otro',
       os: navigator.userAgent.includes('Android') ? 'Android' : navigator.userAgent.includes('iPhone') ? 'iOS' : 'otro',

@@ -1,6 +1,5 @@
 /**
- * Lo recibido y panel nutricional según las respuestas REALES de `/org/received` y `/org/nutrition`
- * (docs/bda/11-recibido-nutricion.md, post 11/14 del Banco).
+ * Lo recibido y panel nutricional según las respuestas REALES de `/org/received` y `/org/nutrition`.
  */
 import type { Meta } from '@/services/api/types';
 
@@ -48,8 +47,8 @@ export interface ReceivedSummary {
   by_month: { month: string; count: number; kg: number }[];
   last_received_date?: string | null;
   /**
-   * No figura en el post 11: lo devuelve el servidor real (2026-10-20). En el tenant de pruebas
-   * coincide con las mermas retiradas. Significado sin confirmar (G-19): la app no lo muestra.
+   * No está documentado: lo devuelve el servidor real (2026-10-20). En el tenant de pruebas
+   * coincide con las mermas retiradas. Significado sin confirmar: la app no lo muestra.
    */
   reconciliation_pending?: ReceivedKindTotals | null;
 }

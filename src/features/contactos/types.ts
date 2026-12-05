@@ -1,6 +1,6 @@
 /**
  * Contactos de la organización (padrón), según las respuestas REALES de `/org/contacts`
- * (docs/bda/04-contactos.md, post 4/14). No están en el OpenAPI: los tipos se escriben a mano.
+ * No están en el OpenAPI: los tipos se escriben a mano.
  *
  * Autorizar a alguien a retirar lo hace el Banco: la app sólo lo muestra y lo pide con una
  * interacción de tipo `solicitud`.

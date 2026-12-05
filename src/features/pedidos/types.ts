@@ -1,6 +1,6 @@
 /**
  * Pedidos de mercadería según las respuestas REALES de `/org/catalog`, `/org/quota` y
- * `/org/distributions*` (docs/bda/09-10-pedidos-mercaderia.md, verificadas contra el servidor).
+ * `/org/distributions*` (verificadas contra el servidor).
  */
 
 export type Availability = 'disponible' | 'poco_stock';
@@ -90,7 +90,7 @@ export interface Distribution {
 /** `status=abiertos` = en curso; o un estado puntual. */
 export type DistributionsFilter = 'abiertos' | DistributionStatus;
 
-/** Body de `POST /org/distributions` (no está en el OpenAPI: sale de la guía del Banco, post 9). */
+/** Body de `POST /org/distributions` (no está en el OpenAPI). */
 export interface CreateDistributionBody {
   requested_distribution_date: string;
   time_slot?: string | null;
@@ -113,7 +113,7 @@ export interface CreateDistributionResult {
   quota?: Quota;
 }
 
-/** Reglas del Banco (post 9) */
+/** Reglas del Banco */
 export const ORDER_RULES = {
   maxItems: 30,
   maxOpenRequests: 3,

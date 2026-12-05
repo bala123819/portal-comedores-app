@@ -44,8 +44,7 @@ Docs: https://docs.expo.dev/eas/index.md
 
 Este proyecto es parte de una tesis: **todo lo que se hace queda documentado** en `docs/tesis/`.
 
-- Cada commit tiene su entrada en `docs/tesis/bitacora.md` (plantilla en `docs/tesis/README.md`): objetivo, qué se hizo, decisiones (`D-xx` en `docs/decisiones.md`), problemas (`P-xx` en `docs/tesis/problemas-y-soluciones.md`), verificación y pendientes.
+- Cada commit tiene su entrada en `docs/tesis/bitacora.md` (plantilla en `docs/tesis/README.md`): objetivo, qué se hizo, decisiones (`D-xx`, Anexo B de `docs/tesis/capitulos/08-anexos.md`), problemas (`P-xx` en `docs/tesis/problemas-y-soluciones.md`), verificación y pendientes.
 - Antes de terminar una tarea con commits, correr `npm run bitacora`: debe decir que todos los commits tienen entrada. Si el hash no se conoce antes de commitear, la entrada se completa en un commit `docs(bitacora): …` inmediato (esos commits no requieren entrada propia).
 - Si cambia la arquitectura, actualizar `docs/tesis/arquitectura.md`; al cerrar una etapa, `docs/tesis/estado-actual.md`.
-- La fuente de verdad del backend es `docs/bda/` (guía del Banco de Alimentos). Faltantes y bugs del backend: `docs/api-gaps.md`.
 - Nunca escribir credenciales en la documentación.
